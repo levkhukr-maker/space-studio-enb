@@ -1,8 +1,4 @@
 
-import OpenAI from "openai";
-import fs from "node:fs/promises";
-import path from "node:path";
-
 export default async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
 
@@ -12,23 +8,16 @@ export default async function handler(req, res) {
         });
     }
 
-    if (!process.env.OPENAI_API_KEY) {
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+
+    if (!accountId || !apiToken) {
         return res.status(500).json({
-            error: "OPENAI_API_KEY is not configured."
+            error: "Cloudflare credentials are missing."
         });
     }
 
     try {
-        const referencePath = path.join(
-            process.cwd(),
-            "minefun-api.txt"
-        );
-
-        const minefunReference = await fs.readFile(
-            referencePath,
-            "utf8"
-        );
-
         const messages = req.body?.messages;
 
         if (!Array.isArray(messages) || messages.length === 0) {
@@ -58,55 +47,83 @@ export default async function handler(req, res) {
             });
         }
 
-        const instructions = `
+        const referencePath = new URL(
+            "../minefun-api.txt",
+            import.meta.url
+        );
+
+        const fs = await import("node:fs/promises");
+        const minefunReference = await fs.readFile(
+            referencePath,
+            "utf8"
+        );
+
+        const systemPrompt = `
 You are SPACE STUDIO AI.
 
-Help users with programming, website development,
-JavaScript and Minefun.io Custom Mode scripting.
+You help users with:
+- JavaScript
+- HTML and CSS
+- Website development
+- Programming
+- Minefun.io Custom Mode scripting
 
-GENERAL RULES:
+RULES:
 - Give complete copy-paste-ready code when requested.
-- Explain where files and code belong.
-- Do not invent APIs, methods, events or parameters.
-- Do not claim you tested code if you did not.
-
-MINEFUN.IO RULES:
-- Use ONLY documented methods, events and IDs.
+- Explain exactly where code belongs.
+- Never invent undocumented APIs.
+- Use only documented Minefun methods and events.
 - Use numeric block and item IDs.
-- Respect the API limits.
-- Do not use browser APIs, Node.js APIs or external libraries
-  inside Minefun scripts.
-- If something is undocumented, say so.
-
-SAFETY:
-- Do not provide instructions for real-world harm.
-- Keep game mechanics fictional and age-appropriate.
+- Do not claim code was tested if it was not.
 
 MINEFUN API REFERENCE:
 ${minefunReference}
 `;
 
-        const client = new OpenAI({
-            apiKey: process.env.OPENAI_API_KEY
-        });
+        const response = await fetch(
+            `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/meta/llama-3.1-8b-instruct`,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${apiToken}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    messages: [
+                        {
+                            role: "system",
+                            content: systemPrompt
+                        },
+                        ...safeMessages
+                    ],
+                    max_tokens: 3000
+                })
+            }
+        );
 
-        const result = await client.responses.create({
-            model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
-            instructions,
-            input: safeMessages,
-            max_output_tokens: 3500,
-            store: false
-        });
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            console.error("Cloudflare AI error:", data);
+
+            return res.status(502).json({
+                error: "Cloudflare AI request failed. Check Vercel logs."
+            });
+        }
+
+        const answer =
+            data.result?.response ||
+            "No answer received.";
 
         return res.status(200).json({
-            answer: result.output_text || "No answer received."
+            answer
         });
 
     } catch (error) {
-        console.error("SPACE STUDIO AI error:", error);
+        console.error("SPACE STUDIO error:", error);
 
         return res.status(500).json({
-            error: error.message || "Unknown server error"
+            error: "Server error. Check Vercel function logs."
         });
     }
 }
