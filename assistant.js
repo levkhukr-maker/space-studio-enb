@@ -147,7 +147,18 @@ async function sendMessage(text) {
             })
         });
 
-        const data = await response.json();
+        const responseText = await response.text();
+
+let data;
+
+try {
+    data = JSON.parse(responseText);
+} catch {
+    throw new Error(
+        `Server returned non-JSON (HTTP ${response.status}): ` +
+        responseText.slice(0, 500)
+    );
+}
 
         if (!response.ok) {
             throw new Error(data.error || "The server returned an error.");
