@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0f">
+    <title>SPACE STUDIO AI</title>
+    <link rel="stylesheet" href="css/assistant.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="back-link" href="index.html">← SPACE STUDIO</a>
+        <div class="ai-label"><span class="status-dot"></span> SPACE STUDIO AI</div>
+    </header>
+
+    <main class="chat-layout">
+        <section class="welcome" id="welcome">
+            <div class="sparkle">✦</div>
+            <h1>What can I help you create?</h1>
+            <p>Ask a question, build something, or get help with your code.</p>
+
+            <div class="suggestions">
+                <button class="suggestion" data-prompt="Create a simple Minefun.io script that welcomes players when they join.">Welcome players</button>
+                <button class="suggestion" data-prompt="Explain how JavaScript events work with simple examples.">Learn JavaScript</button>
+                <button class="suggestion" data-prompt="Help me find and fix errors in my code.">Fix my code</button>
+            </div>
+        </section>
+
+        <section class="messages" id="messages" aria-live="polite"></section>
+
+        <form class="composer" id="chatForm">
+            <textarea
+                id="promptInput"
+                maxlength="12000"
+                rows="1"
+                placeholder="Message SPACE STUDIO AI..."
+                required
+            ></textarea>
+
+            <div class="composer-bottom">
+                <span class="hint">Enter to send · Shift + Enter for a new line</span>
+                <button type="submit" id="sendButton">Send ↑</button>
+            </div>
+        </form>
+
+        <p class="disclaimer">AI can make mistakes. Check generated code before using it.</p>
+    </main>
+
+    <script src="js/assistant.js"></script>
+</body>
+</html>

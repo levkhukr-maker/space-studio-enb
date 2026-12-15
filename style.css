@@ -1,0 +1,318 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #08090d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)),
+        url("../images/images.jpg") center / cover no-repeat;
+}
+
+.hero-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.hero-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.moon-logo {
+    width: 95px;
+    height: 95px;
+    flex-shrink: 0;
+}
+
+.moon-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+.brand-text {
+    text-align: left;
+}
+
+.H4 {
+    font-family: "Science Gothic", sans-serif;
+    font-size: 100px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -4px;
+    color: white;
+}
+
+.H6 {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.menu-wrapper {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    z-index: 20;
+}
+
+.plus-button {
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.plus-button:hover {
+    transform: rotate(90deg);
+    background: #dedede;
+}
+
+.plus-button svg {
+    width: 27px;
+    height: 27px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    bottom: 70px;
+    width: 190px;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 15px;
+    background: rgba(15, 16, 22, 0.92);
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.2s ease;
+}
+
+.dropdown-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu-option {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: transparent;
+    text-decoration: none;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.menu-option:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.menu-icon {
+    width: 20px;
+    color: #c6c6c6;
+    text-align: center;
+    font-size: 18px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: min(420px, 100%);
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    background: #14151b;
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.modal-content p {
+    margin-bottom: 18px;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #343640;
+    border-radius: 9px;
+    outline: none;
+    background: #0d0e13;
+    color: white;
+    font: inherit;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    border-color: #888;
+}
+
+.action-button,
+.secondary-button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 9px;
+    background: white;
+    color: #111;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.action-button {
+    margin-top: 14px;
+}
+
+.secondary-button {
+    background: #30313a;
+    color: white;
+}
+
+.console-content {
+    width: min(650px, 100%);
+}
+
+.console-content textarea {
+    min-height: 250px;
+    resize: vertical;
+    font-family: monospace;
+}
+
+.console-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-message {
+    margin-top: 12px;
+    margin-bottom: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .H4 {
+        font-size: 62px;
+        letter-spacing: -2px;
+    }
+
+    .moon-logo {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 600px) {
+    .brand {
+        gap: 12px;
+    }
+
+    .H4 {
+        font-size: 42px;
+        letter-spacing: -1.5px;
+    }
+
+    .H6 {
+        margin-top: 8px;
+        font-size: 14px;
+    }
+
+    .moon-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .menu-wrapper {
+        right: 22px;
+        bottom: 22px;
+    }
+
+    .plus-button {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (max-width: 380px) {
+    .H4 {
+        font-size: 34px;
+    }
+
+    .moon-logo {
+        width: 38px;
+        height: 38px;
+    }
+}

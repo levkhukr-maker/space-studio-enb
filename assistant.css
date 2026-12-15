@@ -1,0 +1,267 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090a0f;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+.topbar {
+    height: 65px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #24252d;
+    background: rgba(12, 13, 19, 0.9);
+}
+
+.back-link {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+.ai-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #75d69a;
+}
+
+.chat-layout {
+    width: min(850px, calc(100% - 32px));
+    min-height: calc(100vh - 65px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 55px 0 18px;
+}
+
+.welcome {
+    margin: auto 0;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.sparkle {
+    margin-bottom: 20px;
+    font-size: 42px;
+}
+
+.welcome h1 {
+    font-size: clamp(27px, 5vw, 42px);
+    letter-spacing: -1.5px;
+}
+
+.welcome p {
+    margin-top: 14px;
+    color: #999ba7;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.suggestions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.suggestion {
+    padding: 11px 15px;
+    border: 1px solid #30313a;
+    border-radius: 30px;
+    background: #15161e;
+    color: #d8d8df;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.suggestion:hover {
+    background: #22232d;
+    border-color: #555765;
+}
+
+.messages {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-bottom: 25px;
+}
+
+.message {
+    max-width: 100%;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    align-self: flex-end;
+    max-width: 85%;
+    padding: 13px 17px;
+    border-radius: 17px 17px 4px 17px;
+    background: #252631;
+    white-space: pre-wrap;
+}
+
+.message.assistant {
+    align-self: stretch;
+    color: #e3e3e8;
+    white-space: pre-wrap;
+}
+
+.code-card {
+    margin: 14px 0;
+    overflow: hidden;
+    border: 1px solid #343540;
+    border-radius: 12px;
+    background: #101117;
+}
+
+.code-header {
+    min-height: 43px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #30313a;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.code-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.code-actions button {
+    padding: 6px 10px;
+    border: 1px solid #444550;
+    border-radius: 7px;
+    background: #22232c;
+    color: white;
+    cursor: pointer;
+}
+
+.code-actions button:hover {
+    background: #343540;
+}
+
+.code-card pre {
+    max-height: 520px;
+    overflow: auto;
+    padding: 16px;
+    color: #d8e3ff;
+    font: 13px/1.65 Consolas, monospace;
+    white-space: pre;
+}
+
+.composer {
+    position: sticky;
+    bottom: 10px;
+    padding: 13px;
+    border: 1px solid #363741;
+    border-radius: 17px;
+    background: #15161e;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+.composer textarea {
+    width: 100%;
+    max-height: 180px;
+    min-height: 45px;
+    padding: 8px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    background: transparent;
+    color: white;
+    font: 15px/1.5 Arial, sans-serif;
+}
+
+.composer textarea::placeholder {
+    color: #777985;
+}
+
+.composer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.hint {
+    color: #777985;
+    font-size: 11px;
+}
+
+.composer-bottom button {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #111;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.composer-bottom button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.disclaimer {
+    margin-top: 13px;
+    color: #777985;
+    text-align: center;
+    font-size: 11px;
+}
+
+.typing {
+    color: #aaa;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .chat-layout {
+        padding-top: 25px;
+    }
+
+    .welcome {
+        padding: 20px 0;
+    }
+
+    .suggestions {
+        flex-direction: column;
+    }
+
+    .suggestion {
+        width: 100%;
+    }
+
+    .hint {
+        max-width: 180px;
+        line-height: 1.4;
+    }
+}

@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090d">
+    <title>SPACE STUDIO</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☾%3C/text%3E%3C/svg%3E">
+</head>
+
+<body>
+    <main class="hero">
+        <div class="hero-content" id="heroContent">
+            <div class="brand">
+                <div class="moon-logo">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M68 8C43 17 29 42 35 65C40 85 59 96 79 90C51 104 18 87 12 58C6 28 33 1 68 8Z" fill="white"/>
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <h1 class="H4">SPACE STUDIO</h1>
+                    <h2 class="H6">Your self creative space</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-wrapper">
+            <button class="plus-button" id="plusButton" aria-label="Open menu">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f">
+                    <path d="M11,13H5V11h6V5h2v6h6v2H13v6H11V13Z"/>
+                </svg>
+            </button>
+
+            <nav class="dropdown-menu" id="dropdownMenu">
+                <a class="menu-option" href="assistant.html">
+                    <span class="menu-icon">✦</span>
+                    <span>AI Assistant</span>
+                </a>
+
+                <button class="menu-option" id="createButton">
+                    <span class="menu-icon">＋</span>
+                    <span>Create...</span>
+                </button>
+
+                <button class="menu-option" id="consoleButton">
+                    <span class="menu-icon">⌘</span>
+                    <span>Console Code</span>
+                </button>
+            </nav>
+        </div>
+    </main>
+
+    <div class="modal" id="createModal">
+        <div class="modal-content">
+            <button class="close-button" data-close="createModal">×</button>
+            <h2>Create project</h2>
+            <p>Give your new project a name.</p>
+            <input id="projectName" type="text" maxlength="50" placeholder="Project name">
+            <button class="action-button" id="saveProject">Create</button>
+            <p class="modal-message" id="projectMessage"></p>
+        </div>
+    </div>
+
+    <div class="modal" id="consoleModal">
+        <div class="modal-content console-content">
+            <button class="close-button" data-close="consoleModal">×</button>
+            <h2>Console Code</h2>
+            <p>Write or keep your code here. This editor does not execute code.</p>
+            <textarea id="consoleInput" placeholder="Write your code here..."></textarea>
+            <div class="console-actions">
+                <button class="action-button" id="copyConsole">Copy</button>
+                <button class="secondary-button" id="clearConsole">Clear</button>
+            </div>
+            <p class="modal-message" id="consoleMessage"></p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
