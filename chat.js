@@ -1,13 +1,10 @@
-
 import OpenAI from "openai";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const client = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY
-});
-
 export default async function handler(req, res) {
+    res.setHeader("Cache-Control", "no-store");
+
     if (req.method !== "POST") {
         return res.status(405).json({
             error: "Method not allowed"
@@ -51,9 +48,12 @@ export default async function handler(req, res) {
                 content: message.content.slice(0, 12000)
             }));
 
-        if (safeMessages.length === 0) {
+        if (
+            safeMessages.length === 0 ||
+            safeMessages[safeMessages.length - 1].role !== "user"
+        ) {
             return res.status(400).json({
-                error: "No valid messages."
+                error: "Please send a valid user message."
             });
         }
 
@@ -63,22 +63,31 @@ You are SPACE STUDIO AI.
 Help users with programming, website development,
 JavaScript and Minefun.io Custom Mode scripting.
 
-When writing Minefun.io scripts:
-- Use ONLY methods and events documented in the API reference below.
-- Never invent API methods, events or properties.
-- Use numeric IDs for blocks and items.
-- Give complete copy-paste scripts.
-- Explain where the code should be placed.
-- If something is not documented, say so.
-- Prefer simple, clear explanations.
+GENERAL RULES:
+- Give complete copy-paste-ready code when requested.
+- Explain where files and code belong.
+- Do not invent APIs, methods, events or parameters.
+- Do not claim you tested code if you did not.
 
-For other programming tasks, provide complete and
-working code when possible.
+MINEFUN.IO RULES:
+- Use ONLY documented methods, events and IDs.
+- Use numeric block and item IDs.
+- Respect the API limits.
+- Do not use browser APIs, Node.js APIs or external libraries
+  inside Minefun scripts.
+- If something is undocumented, say so.
+
+SAFETY:
+- Do not provide instructions for real-world harm.
+- Keep game mechanics fictional and age-appropriate.
 
 MINEFUN API REFERENCE:
-
 ${minefunReference}
 `;
+
+        const client = new OpenAI({
+            apiKey: process.env.OPENAI_API_KEY
+        });
 
         const result = await client.responses.create({
             model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
@@ -96,7 +105,7 @@ ${minefunReference}
         console.error("SPACE STUDIO AI error:", error);
 
         return res.status(500).json({
-            error: "AI server error: " + error.message
+            error: "AI request failed. Check the Vercel function logs."
         });
     }
 }
