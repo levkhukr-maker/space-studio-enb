@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "сhat.js": {
+    "chat.js": {
       "includeFiles": "minefun-api.txt"
     }
   }
