@@ -34,9 +34,9 @@ export function initCelestarImporter({ scene, GLTFLoader, onCharacterLoaded }) {
       upperBody: new THREE.Group(),
       split: new THREE.Group()
     };
-    anchors.head.position.set(0, 2.25, 0);
-    anchors.upperBody.position.set(0, 1.45, 0);
-    anchors.split.position.set(0, 1.45, 0);
+    anchors.head.position.set(0, 1.75, 0);
+    anchors.upperBody.position.set(0, 1.125, 0);
+    anchors.split.position.set(0, 1.125, 0);
     Object.values(anchors).forEach(anchor => root.add(anchor));
 
     const texture = await new Promise((resolve, reject) => {
@@ -87,24 +87,16 @@ export function initCelestarImporter({ scene, GLTFLoader, onCharacterLoaded }) {
       rect(8, 16, 4, 4), rect(4, 20, 4, 12), rect(12, 20, 4, 12)
     ];
 
-    skinBox(0.5, 0.5, 0.5, headUV, 0, 2.5, 0);
-    skinBox(0.5, 0.75, 0.25, bodyUV, 0, 1.875, 0);
-    skinBox(0.25, 0.75, 0.25, armUV, -0.375, 1.875, 0);
-    skinBox(0.25, 0.75, 0.25, armUV, 0.375, 1.875, 0);
-    skinBox(0.25, 0.75, 0.25, legUV, -0.125, 0.75, 0);
-    skinBox(0.25, 0.75, 0.25, legUV, 0.125, 0.75, 0);
+    skinBox(0.5, 0.5, 0.5, headUV, 0, 1.75, 0);
+    skinBox(0.5, 0.75, 0.25, bodyUV, 0, 1.125, 0);
+    skinBox(0.25, 0.75, 0.25, armUV, -0.375, 1.125, 0);
+    skinBox(0.25, 0.75, 0.25, armUV, 0.375, 1.125, 0);
+    skinBox(0.25, 0.75, 0.25, legUV, -0.125, 0.375, 0);
+    skinBox(0.25, 0.75, 0.25, legUV, 0.125, 0.375, 0);
 
-    const jointNames = Object.keys(data.joints || {});
-    const jointAnchors = {};
-    for (const jointName of jointNames) {
-      const joint = new THREE.Group();
-      const p = data.joints[jointName] || {};
-      joint.position.set((p.x || 0) * 0.01, (p.y || 0) * 0.01, (p.z || 0) * 0.01);
-      joint.name = jointName;
-      root.add(joint);
-      jointAnchors[jointName] = joint;
-    }
 
+
+    cosmeticsList.replaceChildren();
     const cosmeticRows = [];
     for (const cosmetic of data.cosmetics) {
       const row = document.createElement("label");
@@ -124,7 +116,6 @@ export function initCelestarImporter({ scene, GLTFLoader, onCharacterLoaded }) {
       cosmeticRows.push({ row, checkbox, cosmetic, object: null });
     }
 
-    cosmeticsList.replaceChildren();
     for (const item of cosmeticRows) cosmeticsList.appendChild(item.row);
 
     const jobs = cosmeticRows.map(item => new Promise(resolve => {
