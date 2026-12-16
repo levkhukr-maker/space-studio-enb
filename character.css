@@ -4,3 +4,13 @@
 @media(max-width:1050px){.workspace{grid-template-columns:205px minmax(300px,1fr) 240px}.left-panel{padding:15px 10px}.right-panel{padding:15px 10px}.viewport-hint{display:none}}
 @media(max-width:760px){html,body{overflow:auto}.app-shell{height:auto;min-height:100vh}.topbar{padding:0 12px}.topbar-center{display:none}.workspace{display:flex;flex-direction:column}.left-panel{order:2;border-right:0;border-top:1px solid var(--line)}.viewport-column{order:1;height:65vh;min-height:470px}.right-panel{order:3;border-left:0;border-top:1px solid var(--line)}.timeline-panel{height:130px}.panel-note{margin-top:15px}.statusbar{position:sticky;bottom:0}.top-button{padding:0 9px;font-size:10px}}
 @media(max-width:420px){.brand strong{font-size:11px}.brand small{font-size:8px}.brand-mark{width:27px;height:27px}.top-button{height:30px}.view-tab{padding:0 7px;font-size:9px}.viewport-toolbar{padding:0 7px}.tool-button{width:25px}.timeline-panel{padding:12px}.time-readout{font-size:9px}}
+
+.celestar-upload{margin-top:10px;border-color:#6557a6;background:#292440}
+.celestar-status{margin-top:8px;color:#a9a2d8;font-size:10px;line-height:1.45}
+.cosmetics-list{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow:auto}
+.cosmetics-empty{color:#858b9a;font-size:10px;line-height:1.5;padding:8px;border:1px dashed #343844;border-radius:6px}
+.cosmetic-row{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid #303341;border-radius:6px;background:#1b1e27;cursor:pointer}
+.cosmetic-row input{accent-color:#8c7cff}
+.cosmetic-name{min-width:0;display:flex;flex:1;justify-content:space-between;align-items:center;gap:6px;color:#d8dbe5;font-size:10px}
+.cosmetic-name small{color:#858b9a;font-size:9px}
+.cosmetic-error{opacity:.55}
