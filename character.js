@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { initCelestarImporter } from "./celestar.js";
 
 const viewport = document.getElementById("viewport");
 const loadingOverlay = document.getElementById("loadingOverlay");
@@ -103,6 +104,35 @@ function init() {
   window.addEventListener("resize", onResize);
   createDemoCharacter();
   bindUI();
+  initCelestarImporter({
+    scene,
+    GLTFLoader,
+    onCharacterLoaded: (root, name) => {
+      clearCharacter();
+      isDemo = false;
+      characterRoot = root;
+      characterRoot.name = name;
+      scene.add(characterRoot);
+      transform.attach(characterRoot);
+      skeletonHelper = null;
+      mixer = null;
+      setAnimationList([]);
+      $("showBonesToggle").checked = false;
+      $("showBonesToggle").disabled = true;
+      $("skeletonInfo").textContent = "Celestar pose data";
+      $("boneCount").textContent = "—";
+      $("treeCharacterName").textContent = name;
+      $("inspectorName").textContent = name;
+      $("viewportObjectName").textContent = name.toUpperCase();
+      $("demoCharacterBtn").classList.remove("active");
+      $("characterTreeItem").classList.add("selected");
+      frameCharacter();
+      syncInspector();
+      loadingOverlay.classList.add("hidden");
+      setStatus("Celestar character imported");
+      toast("Minefun character imported.");
+    }
+  });
   loadingOverlay.classList.add("hidden");
   setStatus("Scene ready");
   animate();
