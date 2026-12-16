@@ -38,6 +38,14 @@
           <span><strong>Import character</strong><small>GLB / GLTF model</small></span>
         </button>
         <input id="modelFileInput" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+        <button class="asset-upload celestar-upload" id="importCelestarBtn">
+          <span class="upload-icon">✦</span>
+          <span><strong>Import Minefun character</strong><small>Celestar JSON + skin + cosmetics</small></span>
+        </button>
+        <input id="celestarJsonInput" type="file" accept=".json,application/json" hidden>
+        <div class="celestar-status" id="celestarStatus">No Celestar character imported</div>
+        <div class="section-title">COSMETICS</div>
+        <div class="cosmetics-list" id="cosmeticsList"><div class="cosmetics-empty">Import a Celestar JSON to view accessories.</div></div>
         <div class="section-title">QUICK START</div>
         <button class="asset-card active" id="demoCharacterBtn">
           <span class="asset-thumb">♙</span>
