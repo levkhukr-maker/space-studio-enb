@@ -112,7 +112,6 @@ function init() {
       isDemo = false;
       characterRoot = root;
       characterRoot.name = name;
-      refreshJointEditor();
       scene.add(characterRoot);
       transform.attach(characterRoot);
       refreshJointEditor();
@@ -201,11 +200,16 @@ function clearCharacter() {
   }
   if (characterRoot) {
     scene.remove(characterRoot);
+    const skinTexture = characterRoot.userData.celestarSkinTexture;
+    if (skinTexture) skinTexture.dispose();
     characterRoot.traverse((object) => {
       if (object.geometry) object.geometry.dispose();
       if (object.material) {
         const materials = Array.isArray(object.material) ? object.material : [object.material];
-        materials.forEach((material) => material.dispose());
+        materials.forEach((material) => {
+          if (material.map && material.map !== skinTexture) material.map.dispose();
+          material.dispose();
+        });
       }
     });
     characterRoot = null;
@@ -323,6 +327,7 @@ function importModel(file) {
       });
       scene.add(characterRoot);
       transform.attach(characterRoot);
+      refreshJointEditor();
       mixer = gltf.animations.length ? new THREE.AnimationMixer(characterRoot) : null;
       const bones = [];
       characterRoot.traverse((object) => { if (object.isBone) bones.push(object); });
