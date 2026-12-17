@@ -112,8 +112,10 @@ function init() {
       isDemo = false;
       characterRoot = root;
       characterRoot.name = name;
+      refreshJointEditor();
       scene.add(characterRoot);
       transform.attach(characterRoot);
+      refreshJointEditor();
       skeletonHelper = null;
       mixer = null;
       setAnimationList([]);
@@ -185,6 +187,7 @@ function createDemoCharacter() {
   setAnimationList([]);
   syncInspector();
   frameCharacter();
+  refreshJointEditor();
 }
 
 function clearCharacter() {
@@ -473,6 +476,9 @@ function bindUI() {
     createDemoCharacter();
     toast("Demo character restored.");
   });
+  $("jointSelect").addEventListener("change", syncJointControls);
+  ["jointX", "jointY", "jointZ"].forEach((id) => $(id).addEventListener("input", applyJointControls));
+  $("resetJointBtn").addEventListener("click", resetSelectedJoint);
   $("playAnimationBtn").addEventListener("click", togglePlayback);
   $("stopAnimationBtn").addEventListener("click", stopAnimation);
   $("animationSelect").addEventListener("change", (event) => selectAnimation(Number(event.target.value)));
@@ -514,6 +520,7 @@ function bindUI() {
     $("showBonesToggle").disabled = true;
     setAnimationList([]);
     syncInspectorEmpty();
+    refreshJointEditor();
     setStatus("Character removed");
     toast("Character removed from the scene.");
   });
@@ -542,6 +549,71 @@ function bindUI() {
 function setTransformMode(mode) {
   transform.setMode(mode);
   document.querySelectorAll("[data-mode]").forEach((button) => button.classList.toggle("active", button.dataset.mode === mode));
+}
+
+const JOINT_NODE_NAMES = {
+  head: "HeadGroup",
+  upperBody: "UpperBodyGroup",
+  leftArm: "LeftArmGroup",
+  leftElbow: "LeftArmDownGroup",
+  rightArm: "RightArmGroup",
+  rightElbow: "RightArmDownGroup",
+  leftLeg: "LeftLegGroup",
+  leftKnee: "LeftLegDownGroup",
+  rightLeg: "RightLegGroup",
+  rightKnee: "RightLegDownGroup"
+};
+
+function getJointGroup(key) {
+  if (!characterRoot) return null;
+  return characterRoot.userData.jointGroups?.[key] ||
+    characterRoot.getObjectByName(JOINT_NODE_NAMES[key]) ||
+    null;
+}
+
+function refreshJointEditor() {
+  const select = $("jointSelect");
+  if (!select) return;
+  const available = Object.keys(JOINT_NODE_NAMES).filter((key) => getJointGroup(key));
+  const enabled = available.length > 0;
+  select.disabled = !enabled;
+  ["jointX", "jointY", "jointZ", "resetJointBtn"].forEach((id) => $(id).disabled = !enabled);
+  $("jointHelp").textContent = enabled
+    ? available.length + " joints available. Adjust the sliders to pose the model."
+    : "This model has no compatible Minefun joint groups.";
+  if (enabled && !available.includes(select.value)) select.value = available[0];
+  syncJointControls();
+}
+
+function syncJointControls() {
+  const group = getJointGroup($("jointSelect").value);
+  const values = group
+    ? [group.rotation.x, group.rotation.y, group.rotation.z].map((v) => Math.round(THREE.MathUtils.radToDeg(v)))
+    : [0, 0, 0];
+  ["jointX", "jointY", "jointZ"].forEach((id, index) => {
+    $(id).value = String(THREE.MathUtils.clamp(values[index], -90, 90));
+    $("joint" + ["X", "Y", "Z"][index] + "Value").textContent = $(id).value + "°";
+  });
+}
+
+function applyJointControls() {
+  const group = getJointGroup($("jointSelect").value);
+  if (!group) return;
+  group.rotation.set(
+    THREE.MathUtils.degToRad(Number($("jointX").value)),
+    THREE.MathUtils.degToRad(Number($("jointY").value)),
+    THREE.MathUtils.degToRad(Number($("jointZ").value))
+  );
+  ["jointX", "jointY", "jointZ"].forEach((id) => {
+    $("joint" + id.slice(-1) + "Value").textContent = $(id).value + "°";
+  });
+}
+
+function resetSelectedJoint() {
+  const group = getJointGroup($("jointSelect").value);
+  if (!group) return;
+  group.rotation.set(0, 0, 0);
+  syncJointControls();
 }
 
 function syncInspectorEmpty() {
