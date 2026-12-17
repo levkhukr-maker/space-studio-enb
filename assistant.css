@@ -265,3 +265,4 @@ body {
         line-height: 1.4;
     }
 }
+\n\n:root { --ai-accent: var(--ss-accent, #a99cff); }\nbody { font-family: var(--ss-font, Inter, Arial, sans-serif); background: var(--ss-bg, #090a0f); }\n.topbar { background: rgba(20,21,27,.92); border-color: var(--ss-line, #2b2d39); }\n.suggestion:hover, .code-actions button:hover { border-color: var(--ai-accent); }\n.composer:focus-within { border-color: var(--ai-accent); }\n.composer-bottom button { background: var(--ai-accent); color: #111; }\n.code-card { border-color: var(--ss-line); }\n
