@@ -45,6 +45,14 @@
         }
 
         packReady = true;
+
+        // Re-check images that the game may have requested while the pack was downloading.
+        document.querySelectorAll("img").forEach((image) => {
+          const current = image.src;
+          const replacement = replaceTextureUrl(current);
+          if (replacement !== current) image.src = replacement;
+        });
+
         console.info(PREFIX, "Minecraft pack loaded:", textureMap.size, "texture entries");
       },
       onerror(error) {
