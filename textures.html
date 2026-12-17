@@ -4,56 +4,230 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
-  <title>Minecraft Texture Pack | SPACE STUDIO</title>
+  <title>Texture Pack Studio | SPACE STUDIO</title>
   <link rel="stylesheet" href="theme.css">
   <style>
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(111,91,220,.18),transparent 45%),var(--ss-bg);color:var(--ss-text);font-family:var(--ss-font)}
-    .wrap{width:min(760px,calc(100% - 32px));margin:0 auto;padding:42px 0 70px}
-    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
-    .brand{font-weight:800;letter-spacing:2px;text-decoration:none;color:var(--ss-text)}
-    .back{color:var(--ss-muted);text-decoration:none;font-size:14px}
-    .panel{padding:clamp(22px,5vw,38px);border:1px solid var(--ss-line);border-radius:20px;background:rgba(20,21,27,.88);box-shadow:0 20px 80px #0004}
-    .eyebrow{color:var(--ss-accent);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-    h1{font-size:clamp(30px,6vw,48px);margin:12px 0}
-    p{color:var(--ss-muted);line-height:1.7}
-    .preview{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:13px;border:1px solid var(--ss-line);margin:24px 0;background:#0b0c12}
-    .meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ss-muted)}
-    .meta strong{color:var(--ss-text)}
-    .install{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;padding:14px 22px;border-radius:11px;background:var(--ss-accent);color:#111;text-decoration:none;font-weight:800;transition:transform .18s,filter .18s}
-    .install:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    .steps{margin-top:34px;padding-top:24px;border-top:1px solid var(--ss-line)}
-    .steps h2{font-size:18px}
-    ol{padding-left:22px;color:var(--ss-muted);line-height:2}
-    code{color:#d4ccff;background:#242332;padding:2px 6px;border-radius:5px}
-    .note{margin-top:20px;padding:14px;border-radius:10px;background:#242332;color:#c9c4e8;font-size:13px}
-    @media(max-width:520px){.top{margin-bottom:28px}.install{width:100%}}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(111,91,220,.18),transparent 46%),var(--ss-bg);color:var(--ss-text);font-family:var(--ss-font)}
+    .wrap{width:min(980px,calc(100% - 32px));margin:auto;padding:34px 0 70px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
+    a{color:inherit;text-decoration:none}.brand{font-weight:800;letter-spacing:2px}.back{color:var(--ss-muted);font-size:14px}
+    .hero{margin-bottom:26px}.eyebrow{color:var(--ss-accent);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(32px,6vw,52px);margin:10px 0}.sub{max-width:680px;color:var(--ss-muted);line-height:1.7}
+    .panel{padding:clamp(20px,4vw,30px);border:1px solid var(--ss-line);border-radius:18px;background:rgba(20,21,27,.9);box-shadow:0 18px 70px #0003;margin-top:20px}
+    .upload{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;min-height:180px;padding:22px;border:1px dashed #625a91;border-radius:14px;background:#171622;text-align:center}
+    .upload strong{font-size:18px}.upload span{color:var(--ss-muted);font-size:13px}
+    input[type=file]{max-width:100%;margin-top:8px;color:var(--ss-muted)}
+    .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+    button{border:0;border-radius:10px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--ss-accent);color:#111}
+    button.secondary{background:#30313a;color:#fff}button:disabled{opacity:.4;cursor:not-allowed}
+    .status{margin-top:14px;color:var(--ss-muted);font-size:14px;line-height:1.6}.status.good{color:#a8dfb7}.status.bad{color:#f0a5ad}
+    .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{padding:10px 13px;border:1px solid var(--ss-line);border-radius:10px;color:var(--ss-muted);font-size:13px}.stat b{color:var(--ss-text)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:18px}
+    .tile{min-width:0;padding:10px;border:1px solid var(--ss-line);border-radius:12px;background:#101117}.tile img{width:100%;aspect-ratio:1;object-fit:contain;background:#090a0f;border-radius:7px;image-rendering:pixelated}.tile small{display:block;margin-top:8px;color:var(--ss-muted);overflow-wrap:anywhere;font-size:11px}
+    h2{font-size:19px;margin:0 0 10px}.steps{color:var(--ss-muted);line-height:1.8;padding-left:22px}.steps code{color:#d4ccff;background:#242332;padding:2px 5px;border-radius:5px}
+    .notice{padding:13px;border-radius:10px;background:#242332;color:#c9c4e8;font-size:13px;line-height:1.6;margin-top:16px}
+    @media(max-width:520px){.top{margin-bottom:26px}.row button{width:100%}}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="top">
-      <a class="brand" href="index.html">SPACE STUDIO</a>
-      <a class="back" href="index.html">← Back to home</a>
-    </header>
-    <section class="panel">
-      <div class="eyebrow">Minefun.io · Tampermonkey</div>
-      <h1>Minecraft Texture Pack</h1>
-      <p>Install the SPACE STUDIO userscript to load the Minecraft texture pack on Minefun.io. The pack is downloaded from its published source when the game opens.</p>
-      <img class="preview" src="https://celestarminefun.github.io/client/texturepacks/minecraft_by_glitchhunter/preview.png" alt="Minecraft texture pack preview">
-      <div class="meta"><span>Pack: <strong>Minecraft</strong></span><span>Creator: <strong>GlitchHunter</strong></span></div>
-      <a class="install" href="space-studio-textures.user.js">＋ Install with Tampermonkey</a>
-      <div class="steps">
-        <h2>How to install</h2>
-        <ol>
-          <li>Install the Tampermonkey extension in Chrome.</li>
-          <li>Click <strong>Install with Tampermonkey</strong> above.</li>
-          <li>In the Tampermonkey page, choose <strong>Install</strong>.</li>
-          <li>Open or reload <code>minefun.io</code>.</li>
-        </ol>
-      </div>
-      <div class="note">Only the Minecraft pack is listed here. Bloxd has been left out. If the game has already loaded before the pack finishes downloading, reload Minefun.io once.</div>
-    </section>
-  </main>
+<main class="wrap">
+  <header class="top"><a class="brand" href="index.html">SPACE STUDIO</a><a class="back" href="index.html">← Back to home</a></header>
+  <section class="hero">
+    <div class="eyebrow">Minefun.io · Texture tools</div>
+    <h1>Texture Pack Studio</h1>
+    <p class="sub">Load a Minefun texture pack, inspect its images, then generate your own SPACE STUDIO userscript. The pack stays on your device while you work.</p>
+  </section>
+  <section class="panel">
+    <h2>1. Import texture pack</h2>
+    <p class="sub">Choose a <code>.txt</code> file that uses one entry per line: <code>filename&gt;data:image/...;base64,...</code></p>
+    <div class="upload">
+      <strong>Drop your texture pack here</strong>
+      <span>or choose a .txt file from your Chromebook</span>
+      <input id="packFile" type="file" accept=".txt,text/plain">
+    </div>
+    <div class="stats" id="stats" hidden><div class="stat">Textures: <b id="count">0</b></div><div class="stat">File: <b id="fileName">—</b></div></div>
+    <p class="status" id="status" aria-live="polite">No pack loaded yet.</p>
+    <div class="grid" id="previewGrid"></div>
+    <div class="row">
+      <button id="downloadBtn" disabled>↓ Generate Minefun userscript</button>
+      <button class="secondary" id="clearBtn" disabled>Reset pack</button>
+    </div>
+    <div class="notice">The generated script is separate from this website. Install it in Tampermonkey, then reload Minefun.io. This first version replaces matching HTML image URLs; games that draw textures directly with WebGL/canvas may need a different integration.</div>
+  </section>
+  <section class="panel">
+    <h2>2. Install the generated script</h2>
+    <ol class="steps">
+      <li>Click <strong>Generate Minefun userscript</strong> and save the <code>.user.js</code> file.</li>
+      <li>Open the Tampermonkey extension and choose <strong>Create a new script</strong>.</li>
+      <li>Replace the editor contents with the downloaded file's contents, then save with <code>Ctrl + S</code>.</li>
+      <li>Make sure the script is enabled and reload <code>minefun.io</code>.</li>
+    </ol>
+  </section>
+</main>
+<script>
+(() => {
+  const fileInput = document.getElementById('packFile');
+  const status = document.getElementById('status');
+  const grid = document.getElementById('previewGrid');
+  const stats = document.getElementById('stats');
+  const count = document.getElementById('count');
+  const fileName = document.getElementById('fileName');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  let entries = {};
+  let loadedName = '';
+
+  function setStatus(message, kind='') {
+    status.textContent = message;
+    status.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function clearPack() {
+    entries = {};
+    loadedName = '';
+    grid.replaceChildren();
+    stats.hidden = true;
+    downloadBtn.disabled = true;
+    clearBtn.disabled = true;
+    fileInput.value = '';
+    setStatus('No pack loaded yet.');
+  }
+
+  function showPreviews() {
+    grid.replaceChildren();
+    const pairs = Object.entries(entries);
+    for (const [name, data] of pairs.slice(0, 80)) {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      const img = document.createElement('img');
+      img.alt = name;
+      img.loading = 'lazy';
+      img.src = data;
+      const label = document.createElement('small');
+      label.textContent = name;
+      tile.append(img, label);
+      grid.append(tile);
+    }
+    if (pairs.length > 80) {
+      const more = document.createElement('p');
+      more.className = 'status';
+      more.textContent = 'Showing the first 80 of ' + pairs.length + ' textures.';
+      grid.append(more);
+    }
+  }
+
+  async function loadFile(file) {
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.txt')) {
+      setStatus('Please choose a .txt texture pack.', 'bad');
+      return;
+    }
+    const text = await file.text();
+    const parsed = {};
+    let skipped = 0;
+    for (const rawLine of text.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      const splitAt = line.indexOf('>');
+      if (splitAt < 1) { if (line) skipped++; continue; }
+      const name = line.slice(0, splitAt).trim();
+      const data = line.slice(splitAt + 1).trim();
+      if (!name || !/^data:image\/[a-zA-Z0-9.+-]+;base64,/i.test(data)) { skipped++; continue; }
+      parsed[name.split('/').pop()] = data;
+      try { parsed[decodeURIComponent(name.split('/').pop())] = data; } catch {}
+    }
+    if (!Object.keys(parsed).length) {
+      setStatus('No valid image entries found. Expected filename>data:image/...;base64,...', 'bad');
+      return;
+    }
+    entries = parsed;
+    loadedName = file.name;
+    count.textContent = String(Object.keys(entries).length);
+    fileName.textContent = loadedName;
+    stats.hidden = false;
+    downloadBtn.disabled = false;
+    clearBtn.disabled = false;
+    showPreviews();
+    setStatus('Loaded ' + Object.keys(entries).length + ' texture entries.' + (skipped ? ' Skipped ' + skipped + ' invalid lines.' : ''), 'good');
+  }
+
+  fileInput.addEventListener('change', () => loadFile(fileInput.files[0]));
+  clearBtn.addEventListener('click', clearPack);
+  const dropZone = document.querySelector('.upload');
+  dropZone.addEventListener('dragover', event => { event.preventDefault(); dropZone.style.borderColor = 'var(--ss-accent)'; });
+  dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = ''; });
+  dropZone.addEventListener('drop', event => {
+    event.preventDefault();
+    dropZone.style.borderColor = '';
+    const file = event.dataTransfer.files[0];
+    if (file) loadFile(file);
+  });
+
+  downloadBtn.addEventListener('click', () => {
+    if (!Object.keys(entries).length) return;
+    const data = JSON.stringify(entries);
+    const script = `// ==UserScript==
+// @name         SPACE STUDIO - Custom Minefun Textures
+// @namespace    https://space-studio-enb.vercel.app
+// @version      1.0.0
+// @description  Applies a locally selected texture pack to matching Minefun images
+// @match        https://minefun.io/*
+// @match        https://sandbox.minefun.io/*
+// @run-at       document-start
+// @grant        none
+// ==/UserScript==
+
+(() => {
+  'use strict';
+  const textures = new Map(Object.entries(${data}));
+  const findReplacement = value => {
+    if (typeof value !== 'string' || !/^https?:\\/\\//i.test(value)) return value;
+    try {
+      const file = decodeURIComponent(new URL(value, location.href).pathname.split('/').pop());
+      return textures.get(file) || value;
+    } catch { return value; }
+  };
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (descriptor && descriptor.configurable && descriptor.get && descriptor.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      configurable: true,
+      enumerable: descriptor.enumerable,
+      get() { return descriptor.get.call(this); },
+      set(value) { descriptor.set.call(this, findReplacement(value)); }
+    });
+  }
+  const originalSetAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function(name, value) {
+    if (this instanceof HTMLImageElement && String(name).toLowerCase() === 'src') value = findReplacement(String(value));
+    return originalSetAttribute.call(this, name, value);
+  };
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes' && record.target instanceof HTMLImageElement) {
+        const oldValue = record.target.getAttribute('src');
+        const next = findReplacement(oldValue);
+        if (next !== oldValue) record.target.src = next;
+      }
+    }
+  });
+  const startObserver = () => {
+    if (document.documentElement) observer.observe(document.documentElement, {subtree:true, attributes:true, attributeFilter:['src']});
+    document.querySelectorAll('img').forEach(img => { const next = findReplacement(img.src); if (next !== img.src) img.src = next; });
+  };
+  if (document.documentElement) startObserver();
+  else new MutationObserver((records, obs) => { if (document.documentElement) { obs.disconnect(); startObserver(); } }).observe(document, {childList:true, subtree:true});
+  console.info('[SPACE STUDIO] Custom texture pack ready:', textures.size, 'entries');
+})();`;
+    const blob = new Blob([script], {type:'text/javascript;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'space-studio-custom-textures.user.js';
+    link.click();
+    URL.revokeObjectURL(url);
+    setStatus('Userscript generated. Install it in Tampermonkey, then reload Minefun.io.', 'good');
+  });
+})();
+</script>
 </body>
 </html>
