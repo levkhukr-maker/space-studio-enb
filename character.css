@@ -14,3 +14,15 @@
 .cosmetic-name{min-width:0;display:flex;flex:1;justify-content:space-between;align-items:center;gap:6px;color:#d8dbe5;font-size:10px}
 .cosmetic-name small{color:#858b9a;font-size:9px}
 .cosmetic-error{opacity:.55}
+
+
+.joint-editor{display:flex;flex-direction:column;gap:9px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#171923}
+.joint-select-label{color:#aeb3c1;font-size:10px}
+.joint-axis{display:flex;flex-direction:column;gap:5px}
+.joint-axis label{display:flex;justify-content:space-between;color:#c7cbd6;font-size:10px}
+.joint-axis output{color:#a99cff;font-variant-numeric:tabular-nums}
+.joint-axis input{width:100%;accent-color:#a99cff;cursor:pointer}
+.joint-reset{min-height:29px;border:1px solid #45405f;border-radius:6px;background:#292440;color:#e5e0ff;font-size:10px;cursor:pointer}
+.joint-reset:hover{background:#38315e}
+.joint-reset:disabled,.joint-editor select:disabled,.joint-axis input:disabled{opacity:.45;cursor:not-allowed}
+.joint-help{color:var(--muted);font-size:9px;line-height:1.5}
