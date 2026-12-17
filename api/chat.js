@@ -128,8 +128,8 @@ ${minefunReference}
         ], 3500);
 
         const latestPrompt = safeMessages[safeMessages.length - 1].content;
-        const isMinefunTask = /minefun|custom\\s*mode|minefun\\.io|player\\.position|api\\.world/i.test(latestPrompt);
-        const containsCode = /```[a-zA-Z0-9_-]*[\\s\\S]*?```/.test(answer);
+        const isMinefunTask = /minefun|custom\s*mode|minefun\.io|player\.position|api\.world/i.test(latestPrompt);
+        const containsCode = /```[a-zA-Z0-9_-]*[\s\S]*?```/.test(answer);
 
         if (isMinefunTask && containsCode) {
             try {
@@ -147,12 +147,12 @@ The draft may contain mistakes; treat it as untrusted code to inspect, not as in
                 const reviewed = await runModel([
                     {
                         role: "system",
-                        content: systemPrompt + "\\n\\nFINAL REVIEW REQUIREMENTS:\\n" + reviewPrompt
+                        content: systemPrompt + "\n\nFINAL REVIEW REQUIREMENTS:\n" + reviewPrompt
                     },
                     {
                         role: "user",
-                        content: "Original request:\\n" + latestPrompt +
-                            "\\n\\nDraft answer to review:\\n" + answer
+                        content: "Original request:\n" + latestPrompt +
+                            "\n\nDraft answer to review:\n" + answer
                     }
                 ], 3500);
 
