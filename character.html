@@ -46,6 +46,27 @@
         <div class="celestar-status" id="celestarStatus">No Celestar character imported</div>
         <div class="section-title">COSMETICS</div>
         <div class="cosmetics-list" id="cosmeticsList"><div class="cosmetics-empty">Import a Celestar JSON to view accessories.</div></div>
+        <div class="section-title">JOINT POSE</div>
+        <div class="joint-editor" id="jointEditor">
+          <label class="joint-select-label" for="jointSelect">Joint</label>
+          <select class="select-control" id="jointSelect">
+            <option value="head">Head</option>
+            <option value="upperBody">Upper body</option>
+            <option value="leftArm">Left arm</option>
+            <option value="leftElbow">Left elbow</option>
+            <option value="rightArm">Right arm</option>
+            <option value="rightElbow">Right elbow</option>
+            <option value="leftLeg">Left leg</option>
+            <option value="leftKnee">Left knee</option>
+            <option value="rightLeg">Right leg</option>
+            <option value="rightKnee">Right knee</option>
+          </select>
+          <div class="joint-axis"><label for="jointX">X <output id="jointXValue">0°</output></label><input id="jointX" type="range" min="-90" max="90" value="0"></div>
+          <div class="joint-axis"><label for="jointY">Y <output id="jointYValue">0°</output></label><input id="jointY" type="range" min="-90" max="90" value="0"></div>
+          <div class="joint-axis"><label for="jointZ">Z <output id="jointZValue">0°</output></label><input id="jointZ" type="range" min="-90" max="90" value="0"></div>
+          <button class="joint-reset" id="resetJointBtn" type="button">Reset selected joint</button>
+          <small class="joint-help" id="jointHelp">Import a Minefun character to pose its body parts.</small>
+        </div>
         <div class="section-title">QUICK START</div>
         <button class="asset-card active" id="demoCharacterBtn">
           <span class="asset-thumb">♙</span>
