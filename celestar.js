@@ -161,11 +161,14 @@ export function initCelestarImporter({ scene, GLTFLoader, onCharacterLoaded }) {
             return resolve();
           }
 
-          const targetName = JOINTS[cosmetic.attachedTo] ||
-            (cosmetic.attachedTo === "head" ? "HeadGroup" :
-              cosmetic.attachedTo === "split" || cosmetic.attachedTo === "root" ? "MainGroup" :
-                "UpperBodyGroup");
-          const target = model.getObjectByName(targetName) || model.getObjectByName("MainGroup");
+          const attachedTo = String(cosmetic.attachedTo || "upperBody");
+          const targetName = JOINTS[attachedTo] || JOINTS[attachedTo.toLowerCase()] ||
+            (attachedTo.toLowerCase() === "split" || attachedTo.toLowerCase() === "root"
+              ? "MainGroup"
+              : attachedTo.toLowerCase() === "head" ? "HeadGroup" : attachedTo);
+          const target = model.getObjectByName(targetName) ||
+            model.getObjectByName(attachedTo) ||
+            model.getObjectByName("MainGroup");
           const transform = cosmetic.transform || {};
           const position = readVector(transform.position) || { x: 0, y: 0, z: 0 };
           const rotation = readVector(transform.rotation) || { x: 0, y: 0, z: 0 };
