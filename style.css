@@ -12,7 +12,7 @@ body {
     overflow: hidden;
     background: #08090d;
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: var(--ss-font, Inter, Arial, sans-serif);
 }
 
 .hero {
@@ -90,7 +90,7 @@ body {
     height: 55px;
     border: none;
     border-radius: 50%;
-    background: white;
+    background: #a99cff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -100,7 +100,7 @@ body {
 
 .plus-button:hover {
     transform: rotate(90deg);
-    background: #dedede;
+    background: #bcb3ff;
 }
 
 .plus-button svg {
@@ -229,7 +229,7 @@ body {
     padding: 11px 17px;
     border: none;
     border-radius: 9px;
-    background: white;
+    background: #a99cff;
     color: #111;
     font-weight: 600;
     cursor: pointer;
