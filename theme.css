@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  --ss-bg: #090a0f;
+  --ss-panel: #14151b;
+  --ss-panel-2: #1b1d27;
+  --ss-line: #2b2d39;
+  --ss-text: #f4f4f8;
+  --ss-muted: #9295a4;
+  --ss-accent: #a99cff;
+  --ss-accent-strong: #8174e8;
+  --ss-danger: #e89aa6;
+  --ss-radius: 12px;
+  --ss-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html { color-scheme: dark; }
+body { font-family: var(--ss-font); }
+button, input, textarea, select { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 2px;
+}
+::selection { background: rgba(169,156,255,.32); color: #fff; }
