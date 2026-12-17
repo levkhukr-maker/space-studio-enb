@@ -128,8 +128,12 @@ ${minefunReference}
         ], 3500);
 
         const latestPrompt = safeMessages[safeMessages.length - 1].content;
-        const isMinefunTask = /minefun|custom\s*mode|minefun\.io|player\.position|api\.world/i.test(latestPrompt);
-        const containsCode = /```[a-zA-Z0-9_-]*[\s\S]*?```/.test(answer);
+        const isMinefunTask = safeMessages.some((message) =>
+            message.role === "user" &&
+            /minefun|custom\s*mode|minefun\.io|player\.position|api\.world/i.test(message.content)
+        );
+        const containsCode = /```[a-zA-Z0-9_-]*[\s\S]*?```/.test(answer) ||
+            /\bapi\.|\bplayer\.|\bfunction\s+[a-zA-Z_$][\w$]*\s*\(/.test(answer);
 
         if (isMinefunTask && containsCode) {
             try {
