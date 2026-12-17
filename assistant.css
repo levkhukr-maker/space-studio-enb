@@ -9,7 +9,7 @@ body {
     min-height: 100vh;
     background: #090a0f;
     color: #f5f5f5;
-    font-family: Arial, sans-serif;
+    font-family: var(--ss-font, Inter, Arial, sans-serif);
 }
 
 .topbar {
