@@ -197,7 +197,7 @@ body {
     resize: vertical;
     background: transparent;
     color: white;
-    font: 15px/1.5 Arial, sans-serif;
+    font: 15px/1.5 var(--ss-font, Inter, Arial, sans-serif);
 }
 
 .composer textarea::placeholder {
