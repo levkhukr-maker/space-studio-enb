@@ -170,13 +170,15 @@ export function initCelestarImporter({ scene, GLTFLoader, onCharacterLoaded }) {
           const position = readVector(transform.position) || { x: 0, y: 0, z: 0 };
           const rotation = readVector(transform.rotation) || { x: 0, y: 0, z: 0 };
           const scaleValue = transform.scale;
-          const scale = Array.isArray(scaleValue)
-            ? scaleValue.map((v) => Number(v) || 1)
-            : null;
+          const scaleVector = Array.isArray(scaleValue)
+            ? { x: Number(scaleValue[0]) || 1, y: Number(scaleValue[1]) || 1, z: Number(scaleValue[2]) || 1 }
+            : scaleValue && typeof scaleValue === "object"
+              ? { x: Number(scaleValue.x) || 1, y: Number(scaleValue.y) || 1, z: Number(scaleValue.z) || 1 }
+              : null;
 
           object.position.set(position.x, position.y, position.z);
           object.rotation.set(asRadians(rotation.x), asRadians(rotation.y), asRadians(rotation.z));
-          if (scale) object.scale.set(scale[0] || 1, scale[1] || 1, scale[2] || 1);
+          if (scaleVector) object.scale.set(scaleVector.x, scaleVector.y, scaleVector.z);
           else {
             const scalar = Number(scaleValue);
             object.scale.setScalar(Number.isFinite(scalar) && scalar > 0 ? scalar : 1);
