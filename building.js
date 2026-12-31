@@ -386,7 +386,8 @@ const buildHandle = api.on("tick", () => {
       $("codeSize").textContent = formatBytes(new Blob([code]).size);
       $("codeOutput").value = code;
       const warnings = [];
-      warnings.push("Block orientation, block entities and container contents are not transferred by this converter.");\n      if (converted.unmapped.size) {
+      warnings.push("Block orientation, block entities and container contents are not transferred by this converter.");
+      if (converted.unmapped.size) {
         const names = Array.from(converted.unmapped.entries()).sort((a,b)=>b[1]-a[1]).slice(0,30).map(([name,count]) => "• " + name + " — " + count + " blocks");
         warnings.push("Some blocks have no Minefun ID and were skipped. Add the correct numeric IDs in Custom block ID mapping, then convert again:\n" + names.join("\n"));
       }
