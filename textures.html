@@ -38,7 +38,18 @@ button.secondary{border:1px solid rgba(255,255,255,.09);background:#292d38}
 (()=>{
 const $=id=>document.getElementById(id),file=$('file'),status=$('status'),preview=$('preview'),generate=$('generate'),reset=$('reset');let textures={};
 function say(s,k=''){status.textContent=s;status.className='status '+k}
-function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},3000)}
+let activeDownloadUrl=null;
+function download(blob,name){
+if(activeDownloadUrl)URL.revokeObjectURL(activeDownloadUrl);
+activeDownloadUrl=URL.createObjectURL(blob);
+let box=$('downloadFallback');
+if(!box){box=document.createElement('div');box.id='downloadFallback';box.className='notice';box.style.display='none';box.style.marginTop='14px';$('txtTemplate').parentNode.appendChild(box)}
+box.replaceChildren();
+const label=document.createElement('p');label.textContent='If the download did not start automatically, click this link:';label.style.margin='0 0 8px';
+const link=document.createElement('a');link.href=activeDownloadUrl;link.download=name;link.textContent='Download '+name;link.style.color='#bcd3ff';link.style.textDecoration='underline';link.style.fontWeight='700';link.style.overflowWrap='anywhere';
+box.append(label,link);box.style.display='block';
+const auto=document.createElement('a');auto.href=activeDownloadUrl;auto.download=name;auto.style.position='fixed';auto.style.left='-9999px';document.body.appendChild(auto);auto.click();setTimeout(()=>auto.remove(),1000);
+}
 function add(out,name,data){name=name.replace(/\\/g,'/').split('/').pop();if(!name||!/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(data))return false;out[name]=data;try{out[decodeURIComponent(name)]=data}catch{}return true}
 async function txtParse(text){const out={};let skipped=0;text.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||line.startsWith('#'))return;const i=line.indexOf('>');if(i<1||!add(out,line.slice(0,i).trim(),line.slice(i+1).trim()))skipped++});return{out,skipped}}
 async function zipParse(buffer){const v=new DataView(buffer),b=new Uint8Array(buffer),dec=new TextDecoder(),u16=p=>v.getUint16(p,true),u32=p=>v.getUint32(p,true);let end=-1;for(let p=b.length-22;p>=Math.max(0,b.length-65557);p--)if(u32(p)===0x06054b50){end=p;break}if(end<0)throw Error('Invalid ZIP archive.');let p=u32(end+16),total=u16(end+10),out={},skipped=0;for(let n=0;n<total;n++){if(u32(p)!==0x02014b50)throw Error('Cannot read ZIP directory.');const method=u16(p+10),size=u32(p+20),nl=u16(p+28),el=u16(p+30),cl=u16(p+32),off=u32(p+42),name=dec.decode(b.slice(p+46,p+46+nl));p+=46+nl+el+cl;if(!/\.(png|jpe?g|webp|gif)$/i.test(name))continue;if(u32(off)!==0x04034b50){skipped++;continue}const start=off+30+u16(off+26)+u16(off+28),part=b.slice(start,start+size);let raw;if(method===0)raw=part;else if(method===8&&typeof DecompressionStream!=='undefined'){raw=new Uint8Array(await new Response(new Blob([part]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}else{skipped++;continue}const ext=name.split('.').pop().toLowerCase(),mime=ext==='jpg'?'jpeg':ext,base64=btoa(Array.from(raw,x=>String.fromCharCode(x)).join(''));add(out,name,'data:image/'+mime+';base64,'+base64)}return{out,skipped}}
