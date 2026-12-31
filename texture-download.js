@@ -1,5 +1,5 @@
-/* SPACE STUDIO — reliable file downloads
- * Creates a visible fallback link as well as attempting an automatic download.
+/* SPACE STUDIO — user-confirmed file downloads
+ * No hidden/programmatic clicks: the visitor explicitly clicks the visible link.
  */
 (() => {
   'use strict';
@@ -11,12 +11,9 @@
       throw new TypeError('Download requires a Blob.');
     }
 
-    if (activeUrl) {
-      URL.revokeObjectURL(activeUrl);
-      activeUrl = null;
-    }
-
-    activeUrl = URL.createObjectURL(blob);
+    const nextUrl = URL.createObjectURL(blob);
+    const oldUrl = activeUrl;
+    activeUrl = nextUrl;
 
     let box = document.getElementById('downloadFallback');
     if (!box) {
@@ -25,34 +22,41 @@
       box.className = 'notice';
       box.style.marginTop = '14px';
       (fallbackTarget || document.body).appendChild(box);
+    } else if (fallbackTarget && !box.isConnected) {
+      fallbackTarget.appendChild(box);
     }
 
     box.replaceChildren();
 
     const label = document.createElement('p');
-    label.textContent = 'If the download did not start automatically, use this link:';
-    label.style.margin = '0 0 8px';
+    label.textContent = 'Your file is ready. Click the link below to download it:';
+    label.style.margin = '0 0 10px';
 
     const link = document.createElement('a');
-    link.href = activeUrl;
+    link.href = nextUrl;
     link.download = filename;
-    link.textContent = 'Download ' + filename;
-    link.style.color = '#bcd3ff';
-    link.style.textDecoration = 'underline';
-    link.style.fontWeight = '700';
+    link.textContent = '↓ Download ' + filename;
+    link.setAttribute('aria-label', 'Download ' + filename);
+    link.style.display = 'inline-flex';
+    link.style.alignItems = 'center';
+    link.style.maxWidth = '100%';
+    link.style.padding = '11px 15px';
+    link.style.borderRadius = '9px';
+    link.style.background = 'var(--ss-accent, #9dbbff)';
+    link.style.color = '#10131b';
+    link.style.textDecoration = 'none';
+    link.style.fontWeight = '800';
     link.style.overflowWrap = 'anywhere';
 
     box.append(label, link);
     box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-    const autoLink = document.createElement('a');
-    autoLink.href = activeUrl;
-    autoLink.download = filename;
-    autoLink.style.position = 'fixed';
-    autoLink.style.left = '-9999px';
-    document.body.appendChild(autoLink);
-    autoLink.click();
-    setTimeout(() => autoLink.remove(), 1000);
+    if (oldUrl) {
+      window.setTimeout(() => URL.revokeObjectURL(oldUrl), 60000);
+    }
+
+    return link;
   }
 
   window.SSTextureDownload = { download };
