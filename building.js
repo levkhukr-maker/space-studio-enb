@@ -198,7 +198,9 @@
     const source = root.value || root;
     const data = source.Schematic || source;
     const width = numberValue(data.Width), height = numberValue(data.Height), length = numberValue(data.Length);
-    const volume = width * height * length;\n    if (volume > 5000000) throw new Error("This schematic volume is too large to process in the browser.");\n    const ids = data.Blocks;
+    const volume = width * height * length;
+    if (volume > 5000000) throw new Error("This schematic volume is too large to process in the browser.");
+    const ids = data.Blocks;
     if (!width || !height || !length || !(ids instanceof Uint8Array)) return null;
     if (ids.length < width * height * length) throw new Error("The legacy schematic block array is incomplete.");
     const blocks = [];
