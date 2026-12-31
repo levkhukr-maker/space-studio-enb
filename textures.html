@@ -96,6 +96,7 @@ let invalidEntries=0;
 const mimeOK=/^data:image\/png;base64,/i;
 const DB_NAME='space-studio-texture-packs';
 const DB_STORE='packs';
+let restorePromise=Promise.resolve();
 
 function openPackDB(){
 return new Promise((resolve,reject)=>{
@@ -213,6 +214,7 @@ setStatus('importStatus','Imported '+accepted+' entries from '+label+'. '+(parse
 setStatus('exportStatus',saved?'Pack ready: '+entries.size+' texture(s). Saved in this browser.':'Pack ready for this session, but browser storage failed. Keep this page open until export.');
 }
 $('txtFile').addEventListener('change',async e=>{
+await restorePromise;
 const f=e.target.files?.[0];if(!f)return;
 try{
 if(!/\.txt$/i.test(f.name))throw new Error('Please choose a .txt file.');
@@ -221,6 +223,7 @@ await importText(await f.text(),f.name);
 });
 $('importPaste').addEventListener('click',async()=>{
 try{
+await restorePromise;
 const value=$('pasteText').value;
 if(!value.trim())throw new Error('Paste the contents of a TXT file first.');
 await importText(value,'pasted TXT');
@@ -228,6 +231,7 @@ await importText(value,'pasted TXT');
 });
 $('addTexture').addEventListener('click',async()=>{
 try{
+await restorePromise;
 const name=$('assetName').value.trim();
 const file=$('imageFile').files?.[0];
 if(!name)throw new Error('Enter the exact original game texture filename.');
@@ -363,6 +367,7 @@ downloadText(buildUserscript(),'space-studio-minefun-textures.user.js');
 setStatus('exportStatus','Tampermonkey script generated with '+entries.size+' texture(s). Install it in Tampermonkey, then refresh Minefun.','good');
 });
 $('clear').addEventListener('click',async()=>{
+await restorePromise;
 if(!confirm('Clear all imported and added textures?'))return;
 entries.clear();invalidEntries=0;$('txtFile').value='';$('pasteText').value='';refresh();
 try{const db=await openPackDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete('current');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch(error){console.warn('[SPACE STUDIO] Could not clear saved pack:',error);}
@@ -373,12 +378,13 @@ drop.addEventListener('dragover',e=>{e.preventDefault();drop.style.borderColor='
 drop.addEventListener('dragleave',()=>drop.style.borderColor='');
 drop.addEventListener('drop',async e=>{
 e.preventDefault();drop.style.borderColor='';
+await restorePromise;
 const f=e.dataTransfer.files?.[0];if(!f)return;
 try{if(!/\.txt$/i.test(f.name))throw new Error('Drop a .txt file.');await importText(await f.text(),f.name);}
 catch(err){setStatus('importStatus',err.message,'bad');}
 });
 setStatus('importStatus','Checking this browser for a saved texture pack...');
-restorePack();
+restorePromise=restorePack();
 })();
 </script>
 </body>
