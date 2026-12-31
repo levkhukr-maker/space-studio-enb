@@ -443,7 +443,7 @@ const buildHandle = api.on("tick", () => {
   function downloadCode() {
     if (!state.result) return;
     const blob = new Blob([state.result.code], { type: "text/javascript;charset=utf-8" });
-    const filename = (state.file?.name || "building").replace(/\\.(schem|schematic|litematic|nbt|gz)$/i, "") + "-minefun.js";
+    const filename = (state.file?.name || "building").replace(/\.(schem|schematic|litematic|nbt|gz)$/i, "") + "-minefun.js";
     const target = $("resultCard");
 
     if (window.SSTextureDownload && typeof window.SSTextureDownload.download === "function") {
