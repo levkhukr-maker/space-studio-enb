@@ -142,7 +142,8 @@
   }
 
   function getSpongeBlocks(root) {
-    const source = root.value || root;\n    const data = source.Schematic || source;
+    const source = root.value || root;
+    const data = source.Schematic || source;
     const width = numberValue(data.Width);
     const height = numberValue(data.Height);
     const length = numberValue(data.Length);
@@ -177,7 +178,8 @@
   }
 
   function getLegacyBlocks(root) {
-    const source = root.value || root;\n    const data = source.Schematic || source;
+    const source = root.value || root;
+    const data = source.Schematic || source;
     const width = numberValue(data.Width), height = numberValue(data.Height), length = numberValue(data.Length);
     const ids = data.Blocks;
     if (!width || !height || !length || !(ids instanceof Uint8Array)) return null;
@@ -319,7 +321,8 @@
 // Source format: ${result.format}
 // Dimensions: ${result.width} × ${result.height} × ${result.length}
 // Mapped blocks: ${result.mapped}
-// Unmapped blocks are skipped. Add their IDs in SPACE STUDIO and convert again.\n// Block orientation, block entities and container contents are not transferred.
+// Unmapped blocks are skipped. Add their IDs in SPACE STUDIO and convert again.
+// Block orientation, block entities and container contents are not transferred.
 
 const BUILD_RUNS = ${payload};
 const BLOCKS_PER_TICK = ${batchSize};
