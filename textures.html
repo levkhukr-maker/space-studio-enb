@@ -249,7 +249,7 @@ setStatus('exportStatus','Pack ready: '+entries.size+' texture(s).');
 function buildUserscript(){
 const pack={};
 for(const [name,data] of entries)pack[name]=data;
-return \`// ==UserScript==
+return `// ==UserScript==
 // @name         SPACE STUDIO Minefun Texture Pack
 // @namespace    https://space-studio-enb.vercel.app/
 // @version      1.1.0
@@ -355,7 +355,7 @@ return \`// ==UserScript==
   }
 
   console.info('[SPACE STUDIO] Ready. Imported:', textures.size, 'texture(s).');
-})();\`;
+})();`;
 }
 $('exportTxt').addEventListener('click',()=>{
 if(!entries.size)return;
