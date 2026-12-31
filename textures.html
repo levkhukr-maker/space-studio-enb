@@ -80,7 +80,7 @@ code{color:#d4ccff;background:#1b2b45;padding:2px 5px;border-radius:5px}
 </div>
 <div class="grid" id="preview"></div>
 <button id="exportTxt" disabled>↓ Export Tampermonkey script (.user.js)</button>
-<button id="template" class="secondary" type="button">↓ Export TXT pack</button>
+
 <button id="clear" class="secondary" type="button" disabled>Clear pack</button>
 <p class="status" id="exportStatus" aria-live="polite">Add or import textures to begin.</p>
 <div class="notice">Export creates a Tampermonkey userscript with your selected textures embedded. Install it in Tampermonkey and refresh Minefun. It attempts to replace matching game texture requests by their exact asset filenames; compatibility depends on how Minefun loads each asset.</div>
@@ -281,9 +281,6 @@ $('exportTxt').addEventListener('click',()=>{
 if(!entries.size)return;
 downloadText(buildUserscript(),'space-studio-minefun-textures.user.js');
 setStatus('exportStatus','Tampermonkey script generated with '+entries.size+' texture(s). Install it in Tampermonkey, then refresh Minefun.','good');
-});
-$('template').addEventListener('click',()=>{
-downloadText('# SPACE STUDIO / Celestar texture pack template\n# One texture per line. Use the exact original game asset filename.\n','space-studio-texture-template.txt');
 });
 $('clear').addEventListener('click',()=>{
 if(!confirm('Clear all imported and added textures?'))return;
