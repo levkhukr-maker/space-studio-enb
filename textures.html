@@ -1,67 +1,422 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0f"><title>Texture Pack Studio | SPACE STUDIO</title><link rel="stylesheet" href="theme.css">
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(69,112,210,.16),transparent 46%),var(--ss-bg);color:var(--ss-text);font-family:var(--ss-font)}.wrap{width:min(980px,calc(100% - 32px));margin:auto;padding:34px 0 70px}.top{display:flex;justify-content:space-between;margin-bottom:38px}.brand{font-weight:800;letter-spacing:2px}.back,.sub,.status{color:var(--ss-muted)}a{color:inherit;text-decoration:none}.eyebrow{color:var(--ss-accent);font-size:12px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(32px,6vw,52px);margin:10px 0}.sub{max-width:700px;line-height:1.7}.panel{padding:clamp(20px,4vw,30px);border:1px solid var(--ss-line);border-radius:18px;background:rgba(20,21,27,.9);margin-top:20px}.upload{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;min-height:170px;padding:22px;border:1px dashed #405b87;border-radius:14px;background:#10141e;text-align:center}.upload span{color:var(--ss-muted);font-size:13px}input[type=file]{max-width:100%;margin-top:8px;color:var(--ss-muted)}button{border:0;border-radius:10px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--ss-accent);color:#111;margin:8px 8px 0 0}button.secondary{background:#30313a;color:#fff}button:disabled{opacity:.4;cursor:not-allowed}.status{font-size:14px;line-height:1.6}.good{color:#a8dfb7}.bad{color:#f0a5ad}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{padding:10px 13px;border:1px solid var(--ss-line);border-radius:10px;color:var(--ss-muted);font-size:13px}.stat b{color:var(--ss-text)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:18px}.tile{padding:10px;border:1px solid var(--ss-line);border-radius:12px;background:#101117;min-width:0}.tile img{width:100%;aspect-ratio:1;object-fit:contain;background:#090a0f;image-rendering:pixelated}.tile small{display:block;margin-top:8px;color:var(--ss-muted);overflow-wrap:anywhere;font-size:11px}.notice{padding:13px;border-radius:10px;background:#1b2b45;color:#c3d5f3;font-size:13px;line-height:1.6;margin-top:16px}ol{color:var(--ss-muted);line-height:1.8}code{color:#d4ccff;background:#1b2b45;padding:2px 5px;border-radius:5px}@media(max-width:520px){button{width:100%}}
 
-/* Texture Studio visual refresh */
-.wrap{width:min(1040px,calc(100% - 36px));padding:38px 0 76px}
-.top{align-items:center;padding-bottom:20px;border-bottom:1px solid var(--ss-line)}
-.brand{font-size:14px;letter-spacing:2.5px}
-.back{font-size:13px;transition:color .2s}.back:hover{color:var(--ss-text)}
-.eyebrow{display:inline-flex;padding:8px 11px;border:1px solid rgba(110,150,220,.25);border-radius:999px;background:rgba(65,110,190,.09)}
-h1{letter-spacing:-1.8px;line-height:1.05;margin:18px 0 12px}
-section:first-of-type{padding:22px 0 8px}
-.panel{position:relative;padding:clamp(22px,4vw,34px);border-radius:20px;background:linear-gradient(145deg,rgba(24,27,36,.98),rgba(15,17,23,.98));border-color:rgba(140,160,200,.16);box-shadow:0 16px 55px rgba(0,0,0,.16)}
-.panel h2{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.3px}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0f">
+<title>Texture Pack Studio | SPACE STUDIO</title>
+<link rel="stylesheet" href="theme.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;
+background:radial-gradient(ellipse at 50% 0%,rgba(69,112,210,.16),transparent 46%),var(--ss-bg);
+color:var(--ss-text);font-family:var(--ss-font)
+}
+.wrap{width:min(1040px,calc(100% - 36px));margin:auto;padding:38px 0 76px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px;padding-bottom:20px;border-bottom:1px solid var(--ss-line)}
+.brand{font-size:14px;font-weight:800;letter-spacing:2.5px}
+.back{font-size:13px;color:var(--ss-muted)}
+.back:hover{color:var(--ss-text)}
+a{color:inherit;text-decoration:none}
+.eyebrow{
+display:inline-flex;padding:8px 11px;border:1px solid rgba(110,150,220,.25);
+border-radius:999px;background:rgba(65,110,190,.09);
+color:var(--ss-accent);font-size:12px;font-weight:800;letter-spacing:2px
+}
+h1{font-size:clamp(32px,6vw,52px);letter-spacing:-1.8px;line-height:1.05;margin:18px 0 12px}
+.sub{max-width:700px;color:var(--ss-muted);line-height:1.7}
+.panel{
+position:relative;padding:clamp(22px,4vw,34px);border-radius:20px;
+background:linear-gradient(145deg,rgba(24,27,36,.98),rgba(15,17,23,.98));
+border:1px solid rgba(140,160,200,.16);
+box-shadow:0 16px 55px rgba(0,0,0,.16);margin-top:20px
+}
+.panel h2{display:flex;align-items:center;gap:10px;font-size:18px}
 .panel h2:before{content:"";width:4px;height:19px;border-radius:8px;background:var(--ss-accent)}
-.upload{margin-top:16px;min-height:190px;border:1px dashed rgba(112,151,220,.5);background:linear-gradient(145deg,rgba(40,61,96,.18),rgba(10,14,22,.7));transition:border-color .2s,background .2s}
+.upload{
+display:flex;align-items:center;justify-content:center;flex-direction:column;
+gap:10px;min-height:190px;padding:22px;margin-top:16px;
+border:1px dashed rgba(112,151,220,.5);border-radius:14px;
+background:linear-gradient(145deg,rgba(40,61,96,.18),rgba(10,14,22,.7));
+text-align:center;transition:.2s
+}
 .upload:hover{border-color:var(--ss-accent);background:rgba(45,75,125,.18)}
 .upload strong{font-size:17px}
-button{padding:12px 18px;border-radius:11px;transition:transform .15s,filter .15s,background .15s}
-button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
-button:active:not(:disabled){transform:translateY(0)}
-button.secondary{border:1px solid rgba(255,255,255,.09);background:#292d38}
-.notice{border:1px solid rgba(100,145,220,.17);background:rgba(42,69,112,.22);border-radius:12px}
-.stat{background:rgba(255,255,255,.025)}
-.tile{background:#0c1018;border-color:rgba(140,160,200,.14);transition:transform .18s,border-color .18s}
-.tile:hover{transform:translateY(-2px);border-color:rgba(110,160,245,.45)}
-.tile img{border-radius:8px}
-.status{min-height:20px}
-@media(max-width:600px){.wrap{width:calc(100% - 24px);padding-top:22px}.top{margin-bottom:24px}.back{font-size:12px}.panel{padding:20px}.upload{min-height:160px}}
-</style></head><body><main class="wrap">
-<header class="top"><a class="brand" href="index.html">SPACE STUDIO</a><a class="back" href="index.html">← Back to home</a></header>
-<section><div class="eyebrow">MINEFUN.IO · TEXTURE TOOLS</div><h1>Texture Pack Studio</h1><p class="sub">Download a TXT template, add your own textures, import a TXT pack, preview the images and generate a Tampermonkey userscript.</p></section>
-<section class="panel"><h2>1. Get a template</h2><p class="sub">TXT uses one image per line. Add PNG/JPG/WEBP/GIF images as Base64 data URLs.</p><button id="txtTemplate">↓ Download TXT template</button><div class="notice">TXT format: <code>textures/stone.png&gt;data:image/png;base64,...</code>. Each line contains one image filename and its Base64 data URL.</div></section>
-<section class="panel"><h2>2. Import your pack</h2><div class="upload" id="drop"><strong>Drop a TXT file here</strong><span>or select it from your device</span><input id="file" type="file" accept=".txt,text/plain"></div><div style="margin-top:18px"><label for="pasteText" style="display:block;font-weight:700;margin-bottom:8px">Or paste Celestar TXT content here</label><textarea id="pasteText" rows="7" placeholder="texture.png>data:image/png;base64,..." style="width:100%;resize:vertical;padding:14px;border:1px solid var(--ss-line);border-radius:12px;background:#0c1018;color:var(--ss-text);font:12px/1.5 monospace"></textarea><button id="importPaste" class="secondary" type="button">Import pasted textures</button></div><div class="stats" id="stats" hidden><div class="stat">Textures: <b id="count">0</b></div><div class="stat">File: <b id="filename">—</b></div></div><p class="status" id="status" aria-live="polite">No pack loaded yet.</p><div class="grid" id="preview"></div><button id="generate" disabled>↓ Generate Tampermonkey script</button><button class="secondary" id="reset" disabled>Reset pack</button><div class="notice">The script replaces matching image URLs and image requests. Some Minefun 3D/WebGL renderers may load textures differently, so changing every in-game block texture is not guaranteed. Tampermonkey/browser will ask you to confirm installation.</div></section>
-<section class="panel"><h2>3. Install</h2><ol><li>Generate and download <code>space-studio-custom-textures.user.js</code>.</li><li>Open the file. If Tampermonkey shows an install page, review it and confirm.</li><li>If it does not open automatically, create a new script in Tampermonkey, paste the downloaded file contents and press <code>Ctrl + S</code>.</li><li>Enable the script and reload <code>minefun.io</code>.</li></ol></section>
-</main><script src="texture-download.js"></script><script>
-(()=>{
-const $=id=>document.getElementById(id),file=$('file'),status=$('status'),preview=$('preview'),generate=$('generate'),reset=$('reset');let textures={};
-function say(s,k=''){status.textContent=s;status.className='status '+k}
-function download(blob,name){
-  const target=$('txtTemplate').parentNode;
-  if(window.SSTextureDownload&&typeof window.SSTextureDownload.download==='function'){
-    return window.SSTextureDownload.download(blob,name,target);
-  }
-  let box=$('downloadFallback');
-  if(!box){box=document.createElement('div');box.id='downloadFallback';box.className='notice';target.appendChild(box)}
-  box.replaceChildren();
-  const label=document.createElement('p');label.textContent='Your file is ready. Click the link below to download it:';label.style.margin='0 0 10px';
-  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.textContent='↓ Download '+name;link.style.display='inline-block';link.style.padding='11px 15px';link.style.borderRadius='9px';link.style.background='var(--ss-accent, #9dbbff)';link.style.color='#10131b';link.style.fontWeight='800';link.style.textDecoration='none';link.style.overflowWrap='anywhere';
-  box.append(label,link);box.scrollIntoView({behavior:'smooth',block:'nearest'});
+.upload span{color:var(--ss-muted);font-size:13px}
+input[type=file]{max-width:100%;margin-top:8px;color:var(--ss-muted)}
+button{
+border:0;border-radius:11px;padding:12px 18px;margin:8px 8px 0 0;
+font-weight:750;cursor:pointer;background:var(--ss-accent);color:#111;
+transition:transform .15s,filter .15s
 }
-function add(out,name,data){name=name.replace(/\\/g,'/').split('/').pop();if(!name||!/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(data))return false;out[name]=data;try{out[decodeURIComponent(name)]=data}catch{}return true}
-async function txtParse(text){const out={};let skipped=0;text.replace(/^\uFEFF/,'').split(/\r?\n/).forEach(line=>{line=line.trim().replace(/^\x60|\x60$/g,'');if(!line||line.startsWith('#'))return;const i=line.indexOf('>');if(i<1){skipped++;return}const name=line.slice(0,i).trim(),data=line.slice(i+1).trim().replace(/^\x60|\x60$/g,'');if(!add(out,name,data))skipped++});return{out,skipped}}
-function render(){preview.replaceChildren();Object.entries(textures).forEach(([name,data])=>{const box=document.createElement('div');box.className='tile';const img=document.createElement('img');img.src=data;img.alt=name;const label=document.createElement('small');label.textContent=name;box.append(img,label);preview.append(box)})}
-async function load(f){if(!f)return;try{if(!f.name.toLowerCase().endsWith('.txt'))throw Error('Choose a .txt file');const result=await txtParse(await f.text());if(!Object.keys(result.out).length)throw Error('No supported images found. Check the file format.');textures=result.out;$('count').textContent=Object.keys(textures).length;$('filename').textContent=f.name;$('stats').hidden=false;generate.disabled=false;reset.disabled=false;render();say('Loaded '+Object.keys(textures).length+' textures.'+(result.skipped?' Skipped '+result.skipped+' unsupported entries.':''),'good')}catch(e){say(e.message,'bad')}}
-$('txtTemplate').onclick=()=>download(new Blob(['# SPACE STUDIO texture pack template\n# Add one image per line:\n# image.png>data:image/png;base64,PASTE_BASE64_IMAGE_DATA_HERE\n'],{type:'text/plain'}),'space-studio-texture-template.txt');
+button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+button.secondary{border:1px solid rgba(255,255,255,.09);background:#292d38;color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+.status{font-size:14px;line-height:1.6;min-height:20px;color:var(--ss-muted)}
+.good{color:#a8dfb7}
+.bad{color:#f0a5ad}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{padding:10px 13px;border:1px solid var(--ss-line);border-radius:10px;color:var(--ss-muted);font-size:13px;background:rgba(255,255,255,.025)}
+.stat b{color:var(--ss-text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:18px}
+.tile{padding:10px;border:1px solid rgba(140,160,200,.14);border-radius:12px;background:#0c1018;min-width:0}
+.tile img{width:100%;aspect-ratio:1;object-fit:contain;background:#090a0f;image-rendering:pixelated;border-radius:8px}
+.tile small{display:block;margin-top:8px;color:var(--ss-muted);overflow-wrap:anywhere;font-size:11px}
+.notice{
+padding:13px;border-radius:12px;background:rgba(42,69,112,.22);
+border:1px solid rgba(100,145,220,.17);color:#c3d5f3;
+font-size:13px;line-height:1.6;margin-top:16px
+}
+ol{color:var(--ss-muted);line-height:1.8}
+code{color:#d4ccff;background:#1b2b45;padding:2px 5px;border-radius:5px}
+@media(max-width:600px){
+.wrap{width:calc(100% - 24px);padding-top:22px}
+.top{margin-bottom:24px}
+.back{font-size:12px}
+.panel{padding:20px}
+.upload{min-height:160px}
+button{width:100%;margin-right:0}
+}
+</style>
+</head>
 
-file.onchange=()=>load(file.files[0]);$('importPaste').onclick=async()=>{const value=$('pasteText').value;if(!value.trim()){say('Paste the contents of your TXT file first.','bad');return}try{const result=await txtParse(value);if(!Object.keys(result.out).length)throw Error('No valid textures found. Expected filename.png>data:image/png;base64,...');textures=result.out;$('count').textContent=Object.keys(textures).length;$('filename').textContent='Pasted TXT';$('stats').hidden=false;generate.disabled=false;reset.disabled=false;render();say('Imported '+Object.keys(textures).length+' textures from pasted TXT.'+(result.skipped?' Skipped '+result.skipped+' invalid lines.':''),'good')}catch(e){say(e.message,'bad')}};$('reset').onclick=()=>{textures={};preview.replaceChildren();$('stats').hidden=true;generate.disabled=true;reset.disabled=true;file.value='';say('No pack loaded yet.')};
-const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.style.borderColor='var(--ss-accent)'};drop.ondragleave=()=>drop.style.borderColor='';drop.ondrop=e=>{e.preventDefault();drop.style.borderColor='';load(e.dataTransfer.files[0])};
-generate.onclick=()=>{if(!Object.keys(textures).length)return;const approved=window.confirm('Do you agree to create a Minefun texture userscript using all '+Object.keys(textures).length+' imported textures? The script will only be downloaded. It will not be installed or activated until you confirm in Tampermonkey.');if(!approved){say('Creation cancelled. Your imported textures are still here.');return}const data=JSON.stringify(textures);const script=`// ==UserScript==
+<body>
+<main class="wrap">
+
+<header class="top">
+<a class="brand" href="index.html">SPACE STUDIO</a>
+<a class="back" href="index.html">← Back to home</a>
+</header>
+
+<section>
+<div class="eyebrow">MINEFUN.IO · TEXTURE TOOLS</div>
+<h1>Texture Pack Studio</h1>
+<p class="sub">
+Download a TXT template, add your own textures, import a TXT pack,
+preview the images and generate a Tampermonkey userscript.
+</p>
+</section>
+
+<section class="panel">
+<h2>1. Get a template</h2>
+<p class="sub">
+TXT uses one image per line. Add PNG/JPG/WEBP/GIF images as Base64 data URLs.
+</p>
+<button id="txtTemplate">↓ Download TXT template</button>
+<div class="notice">
+TXT format:
+<code>textures/stone.png&gt;data:image/png;base64,...</code>.
+Each line contains one image filename and its Base64 data URL.
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Import your pack</h2>
+
+<div class="upload" id="drop">
+<strong>Drop a TXT file here</strong>
+<span>or select it from your device</span>
+<input id="file" type="file" accept=".txt,text/plain">
+</div>
+
+<div style="margin-top:18px">
+<label for="pasteText" style="display:block;font-weight:700;margin-bottom:8px">
+Or paste Celestar TXT content here
+</label>
+<textarea id="pasteText" rows="7"
+placeholder="texture.png>data:image/png;base64,..."
+style="width:100%;resize:vertical;padding:14px;border:1px solid var(--ss-line);border-radius:12px;background:#0c1018;color:var(--ss-text);font:12px/1.5 monospace"></textarea>
+<button id="importPaste" class="secondary" type="button">Import pasted textures</button>
+</div>
+
+<div class="stats" id="stats" hidden>
+<div class="stat">Textures: <b id="count">0</b></div>
+<div class="stat">File: <b id="filename">—</b></div>
+</div>
+
+<p class="status" id="status" aria-live="polite">No pack loaded yet.</p>
+<div class="grid" id="preview"></div>
+
+<button id="generate" disabled>↓ Generate Tampermonkey script</button>
+<button class="secondary" id="reset" disabled>Reset pack</button>
+
+<div class="notice">
+The script replaces matching image URLs and image requests.
+Some Minefun 3D/WebGL renderers may load textures differently,
+so changing every in-game block texture is not guaranteed.
+Tampermonkey/browser will ask you to confirm installation.
+</div>
+</section>
+
+<section class="panel">
+<h2>3. Install</h2>
+<ol>
+<li>Generate and download <code>space-studio-custom-textures.user.js</code>.</li>
+<li>Open the file. If Tampermonkey shows an install page, review it and confirm.</li>
+<li>If it does not open automatically, create a new script in Tampermonkey, paste the downloaded file contents and press <code>Ctrl + S</code>.</li>
+<li>Enable the script and reload <code>minefun.io</code>.</li>
+</ol>
+</section>
+
+</main>
+
+<script src="texture-download.js"></script>
+
+<script>
+(()=>{
+'use strict';
+
+const $=id=>document.getElementById(id);
+
+const file=$('file');
+const status=$('status');
+const preview=$('preview');
+const generate=$('generate');
+const reset=$('reset');
+
+let textures={};
+
+function say(message,type=''){
+status.textContent=message;
+status.className='status '+type;
+}
+
+function download(blob,name){
+const target=$('txtTemplate').parentNode;
+
+if(window.SSTextureDownload&&typeof window.SSTextureDownload.download==='function'){
+window.SSTextureDownload.download(blob,name,target);
+return;
+}
+
+let box=$('downloadFallback');
+
+if(!box){
+box=document.createElement('div');
+box.id='downloadFallback';
+box.className='notice';
+target.appendChild(box);
+}
+
+box.replaceChildren();
+
+const label=document.createElement('p');
+label.textContent='Your file is ready. Click the link below to download it:';
+label.style.margin='0 0 10px';
+
+const link=document.createElement('a');
+link.href=URL.createObjectURL(blob);
+link.download=name;
+link.textContent='↓ Download '+name;
+link.style.display='inline-block';
+link.style.padding='11px 15px';
+link.style.borderRadius='9px';
+link.style.background='var(--ss-accent, #9dbbff)';
+link.style.color='#10131b';
+link.style.fontWeight='800';
+link.style.textDecoration='none';
+link.style.overflowWrap='anywhere';
+
+box.append(label,link);
+box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function add(out,name,data){
+name=name.replace(/\\/g,'/').split('/').pop();
+
+if(!name||!/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(data)){
+return false;
+}
+
+out[name]=data;
+
+try{
+out[decodeURIComponent(name)]=data;
+}catch{}
+
+return true;
+}
+
+async function txtParse(text){
+const out={};
+let skipped=0;
+
+text.replace(/^\uFEFF/,'').split(/\r?\n/).forEach(line=>{
+line=line.trim().replace(/^\x60|\x60$/g,'');
+
+if(!line||line.startsWith('#'))return;
+
+const i=line.indexOf('>');
+
+if(i<1){
+skipped++;
+return;
+}
+
+const name=line.slice(0,i).trim();
+const data=line.slice(i+1).trim().replace(/^\x60|\x60$/g,'');
+
+if(!add(out,name,data))skipped++;
+});
+
+return{out,skipped};
+}
+
+function render(){
+preview.replaceChildren();
+
+Object.entries(textures).forEach(([name,data])=>{
+const box=document.createElement('div');
+box.className='tile';
+
+const img=document.createElement('img');
+img.src=data;
+img.alt=name;
+
+const label=document.createElement('small');
+label.textContent=name;
+
+box.append(img,label);
+preview.append(box);
+});
+}
+
+function showTextures(result,filename){
+textures=result.out;
+
+$('count').textContent=Object.keys(textures).length;
+$('filename').textContent=filename;
+$('stats').hidden=false;
+
+generate.disabled=false;
+reset.disabled=false;
+
+render();
+
+say(
+'Loaded '+Object.keys(textures).length+' textures.'+
+(result.skipped?' Skipped '+result.skipped+' invalid lines.':''),
+'good'
+);
+}
+
+async function load(f){
+if(!f)return;
+
+try{
+if(!f.name.toLowerCase().endsWith('.txt')){
+throw Error('Choose a .txt file');
+}
+
+const result=await txtParse(await f.text());
+
+if(!Object.keys(result.out).length){
+throw Error('No supported images found. Check the TXT format.');
+}
+
+showTextures(result,f.name);
+
+}catch(e){
+say(e.message,'bad');
+}
+}
+
+$('txtTemplate').onclick=()=>{
+const template=
+'# SPACE STUDIO texture pack template\n'+
+'# Add one image per line:\n'+
+'# image.png>data:image/png;base64,PASTE_BASE64_IMAGE_DATA_HERE\n';
+
+download(
+new Blob([template],{type:'text/plain;charset=utf-8'}),
+'space-studio-texture-template.txt'
+);
+};
+
+file.onchange=()=>{
+load(file.files[0]);
+};
+
+$('importPaste').onclick=async()=>{
+const value=$('pasteText').value;
+
+if(!value.trim()){
+say('Paste the contents of your TXT file first.','bad');
+return;
+}
+
+try{
+const result=await txtParse(value);
+
+if(!Object.keys(result.out).length){
+throw Error('No valid textures found. Expected filename.png>data:image/png;base64,...');
+}
+
+showTextures(result,'Pasted TXT');
+
+}catch(e){
+say(e.message,'bad');
+}
+};
+
+reset.onclick=()=>{
+textures={};
+preview.replaceChildren();
+
+$('stats').hidden=true;
+
+generate.disabled=true;
+reset.disabled=true;
+
+file.value='';
+$('pasteText').value='';
+
+say('No pack loaded yet.');
+};
+
+const drop=$('drop');
+
+drop.ondragover=e=>{
+e.preventDefault();
+drop.style.borderColor='var(--ss-accent)';
+};
+
+drop.ondragleave=()=>{
+drop.style.borderColor='';
+};
+
+drop.ondrop=e=>{
+e.preventDefault();
+drop.style.borderColor='';
+
+const dropped=e.dataTransfer.files[0];
+
+if(dropped)load(dropped);
+};
+
+generate.onclick=()=>{
+if(!Object.keys(textures).length)return;
+
+const approved=window.confirm(
+'Do you agree to create a Minefun texture userscript using all '+
+Object.keys(textures).length+
+' imported textures? The script will only be downloaded. It will not be installed or activated until you confirm in Tampermonkey.'
+);
+
+if(!approved){
+say('Creation cancelled. Your imported textures are still here.');
+return;
+}
+
+const data=JSON.stringify(textures);
+
+const script=`// ==UserScript==
 // @name         SPACE STUDIO - Custom Minefun Textures
 // @namespace    https://space-studio-enb.vercel.app
-// @version      2.1.0
+// @version      2.2.0
 // @description  Applies your custom image textures to matching Minefun assets
 // @author       SPACE STUDIO
 // @match        https://minefun.io/*
@@ -69,21 +424,129 @@ generate.onclick=()=>{if(!Object.keys(textures).length)return;const approved=win
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
+
 (() => {
 'use strict';
+
 const textures = new Map(Object.entries(${data}));
-const replace = value => { if(typeof value!=='string')return value; try { const u=new URL(value,location.href); const n=decodeURIComponent(u.pathname.split('/').pop()); return textures.get(n)||value; } catch { return value; } };
-const desc=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
-if(desc&&desc.configurable&&desc.get&&desc.set)Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:desc.enumerable,get(){return desc.get.call(this)},set(v){desc.set.call(this,replace(v))}});
-const nativeSet=Element.prototype.setAttribute;
-Element.prototype.setAttribute=function(n,v){if(this instanceof HTMLImageElement&&String(n).toLowerCase()==='src')v=replace(String(v));return nativeSet.call(this,n,v)};
-const nativeFetch=window.fetch;
-window.fetch=async function(input,init){const url=typeof input==='string'?input:input&&input.url;const next=replace(url);if(next!==url&&next.startsWith('data:image/'))return nativeFetch.call(this,next,init);return nativeFetch.call(this,input,init)};
-const apply=()=>document.querySelectorAll('img').forEach(img=>{const old=img.src,next=replace(old);if(next!==old)img.src=next});
-const observer=new MutationObserver(records=>records.forEach(r=>{if(r.type==='attributes'&&r.target instanceof HTMLImageElement){const old=r.target.getAttribute('src'),next=replace(old);if(next!==old)r.target.src=next}}));
-const start=()=>{observer.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['src']});apply()};
-if(document.documentElement)start();else new MutationObserver((r,o)=>{if(document.documentElement){o.disconnect();start()}}).observe(document,{childList:true,subtree:true});
+
+const replace = value => {
+if(typeof value !== 'string') return value;
+
+try {
+const u = new URL(value, location.href);
+const n = decodeURIComponent(u.pathname.split('/').pop());
+return textures.get(n) || value;
+} catch {
+return value;
+}
+};
+
+const desc = Object.getOwnPropertyDescriptor(
+HTMLImageElement.prototype,
+'src'
+);
+
+if(desc && desc.configurable && desc.get && desc.set) {
+Object.defineProperty(HTMLImageElement.prototype,'src',{
+configurable:true,
+enumerable:desc.enumerable,
+get() {
+return desc.get.call(this);
+},
+set(v) {
+desc.set.call(this,replace(v));
+}
+});
+}
+
+const nativeSet = Element.prototype.setAttribute;
+
+Element.prototype.setAttribute = function(n,v) {
+if(this instanceof HTMLImageElement && String(n).toLowerCase()==='src') {
+v = replace(String(v));
+}
+
+return nativeSet.call(this,n,v);
+};
+
+const nativeFetch = window.fetch;
+
+window.fetch = async function(input,init) {
+const url = typeof input === 'string'
+? input
+: input && input.url;
+
+const next = replace(url);
+
+if(next !== url && next.startsWith('data:image/')) {
+return nativeFetch.call(this,next,init);
+}
+
+return nativeFetch.call(this,input,init);
+};
+
+const apply = () => {
+document.querySelectorAll('img').forEach(img => {
+const old = img.src;
+const next = replace(old);
+
+if(next !== old) img.src = next;
+});
+};
+
+const observer = new MutationObserver(records => {
+records.forEach(r => {
+if(r.type === 'attributes' && r.target instanceof HTMLImageElement) {
+const old = r.target.getAttribute('src');
+const next = replace(old);
+
+if(next !== old) r.target.src = next;
+}
+});
+});
+
+const start = () => {
+observer.observe(document.documentElement,{
+subtree:true,
+attributes:true,
+attributeFilter:['src']
+});
+
+apply();
+};
+
+if(document.documentElement) {
+start();
+} else {
+new MutationObserver((r,o) => {
+if(document.documentElement) {
+o.disconnect();
+start();
+}
+}).observe(document,{
+childList:true,
+subtree:true
+});
+}
+
 console.info('[SPACE STUDIO] Custom texture pack loaded:',textures.size);
-})();`;download(new Blob([script],{type:'text/javascript;charset=utf-8'}),'space-studio-custom-textures.user.js');say('Userscript downloaded. Open it to install with Tampermonkey, or paste its contents into a new script.','good')};
+
 })();
-</script></body></html>
+`;
+
+download(
+new Blob([script],{type:'text/javascript;charset=utf-8'}),
+'space-studio-custom-textures.user.js'
+);
+
+say(
+'Userscript downloaded. Open it to install with Tampermonkey, or paste its contents into a new script.',
+'good'
+);
+};
+
+})();
+</script>
+</body>
+</html>
