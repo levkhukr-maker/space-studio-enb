@@ -72,7 +72,7 @@ generate.onclick=()=>{if(!Object.keys(textures).length)return;const approved=win
 // ==/UserScript==
 (() => {
 'use strict';
-const textures = new Map(Object.entries(\${data}));
+const textures = new Map(Object.entries(${data}));
 const replace = value => { if(typeof value!=='string')return value; try { const u=new URL(value,location.href); const n=decodeURIComponent(u.pathname.split('/').pop()); return textures.get(n)||value; } catch { return value; } };
 const desc=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
 if(desc&&desc.configurable&&desc.get&&desc.set)Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:desc.enumerable,get(){return desc.get.call(this)},set(v){desc.set.call(this,replace(v))}});
