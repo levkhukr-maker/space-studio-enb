@@ -44,7 +44,11 @@
       setStatus("Unsupported file. Choose .schem, .schematic or .litematic.", "error");
       return;
     }
-    if (file.size > 50 * 1024 * 1024) {\n      setStatus("This file is larger than 50 MB. Split or compress the structure before importing.", "error");\n      return;\n    }\n    state.file = file;
+    if (file.size > 50 * 1024 * 1024) {
+      setStatus("This file is larger than 50 MB. Split or compress the structure before importing.", "error");
+      return;
+    }
+    state.file = file;
     state.result = null;
     $("fileRow").hidden = false;
     $("fileName").textContent = file.name;
@@ -140,7 +144,8 @@
     if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
       if (typeof DecompressionStream === "undefined") throw new Error("This browser cannot decompress gzip files. Try Chrome or a newer browser.");
       const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"));
-      buffer = await new Response(stream).arrayBuffer();\n      if (buffer.byteLength > 100 * 1024 * 1024) throw new Error("The decompressed schematic is larger than 100 MB.");
+      buffer = await new Response(stream).arrayBuffer();
+      if (buffer.byteLength > 100 * 1024 * 1024) throw new Error("The decompressed schematic is larger than 100 MB.");
     }
     return buffer;
   }
@@ -155,7 +160,9 @@
     const width = numberValue(data.Width);
     const height = numberValue(data.Height);
     const length = numberValue(data.Length);
-    const volume = width * height * length;\n    if (volume > 5000000) throw new Error("This schematic volume is too large to process in the browser.");\n    const palette = data.Palette || data.Blocks?.Palette;
+    const volume = width * height * length;
+    if (volume > 5000000) throw new Error("This schematic volume is too large to process in the browser.");
+    const palette = data.Palette || data.Blocks?.Palette;
     const packed = data.BlockData || data.Blocks?.Data;
     if (!width || !height || !length || !palette || !packed) return null;
     const paletteEntries = Object.entries(palette).map(([name, id]) => [Number(id), normalizeName(name)]);
@@ -178,7 +185,9 @@
       const x = index % width;
       const z = Math.floor(index / width) % length;
       const y = Math.floor(index / (width * length));
-      if (name !== "minecraft:air" && name !== "minecraft:cave_air" && name !== "minecraft:void_air") {\n        blocks.push({ x, y, z, name: name || "unknown:palette_" + value });\n      }
+      if (name !== "minecraft:air" && name !== "minecraft:cave_air" && name !== "minecraft:void_air") {
+        blocks.push({ x, y, z, name: name || "unknown:palette_" + value });
+      }
       index++;
     }
     if (index !== width * height * length) throw new Error("The schematic block data is incomplete.");
@@ -225,7 +234,8 @@
       const bits = Math.max(2, Math.ceil(Math.log2(names.length)));
       const mask = (1n << BigInt(bits)) - 1n;
       const perLong = Math.floor(64 / bits);
-      const total = sx * sy * sz;\n      if (total > 5000000 || blocks.length + total > 5000000) throw new Error("This Litematic structure is too large to process in the browser.");
+      const total = sx * sy * sz;
+      if (total > 5000000 || blocks.length + total > 5000000) throw new Error("This Litematic structure is too large to process in the browser.");
       const startX = px + (numberValue(size.x) < 0 ? -sx + 1 : 0);
       const startY = py + (numberValue(size.y) < 0 ? -sy + 1 : 0);
       const startZ = pz + (numberValue(size.z) < 0 ? -sz + 1 : 0);
