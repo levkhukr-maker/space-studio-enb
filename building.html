@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Convert Minecraft schematic files into Minefun.io Custom Mode code with SPACE STUDIO Building Editor.">
+  <title>Building Editor — SPACE STUDIO</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="building.css">
+</head>
+<body class="building-page">
+  <header class="builder-topbar">
+    <a class="builder-brand" href="index.html"><span class="brand-symbol">✦</span><span><b>SPACE STUDIO</b><small>BUILDING EDITOR</small></span></a>
+    <div class="topbar-status"><span class="live-dot"></span><span id="topStatus">Ready</span></div>
+    <a class="back-link" href="index.html">← Home</a>
+  </header>
+
+  <main class="builder-shell">
+    <section class="builder-intro">
+      <div class="eyebrow">MINEFUN.IO · SCHEMATIC CONVERTER</div>
+      <h1>Building <span>Editor</span></h1>
+      <p>Import a Minecraft structure and turn it into ready-to-paste Minefun.io Custom Mode code.</p>
+    </section>
+
+    <section class="workspace-card">
+      <div class="section-head">
+        <div><span class="step-label">01 / IMPORT</span><h2>Choose your schematic</h2></div>
+        <span class="format-badge">LOCAL PROCESSING</span>
+      </div>
+      <label class="drop-zone" id="dropZone" for="fileInput">
+        <span class="upload-mark">↑</span>
+        <strong id="dropTitle">Drop your building file here</strong>
+        <span id="dropHint">or click to browse your device</span>
+        <span class="supported-formats">.SCHEM <i>·</i> .SCHEMATIC <i>·</i> .LITEMATIC</span>
+        <input id="fileInput" type="file" accept=".schem,.schematic,.litematic,.nbt,.gz">
+      </label>
+      <div class="file-row" id="fileRow" hidden>
+        <span class="file-icon">▤</span><div class="file-meta"><b id="fileName">—</b><small id="fileSize">—</small></div>
+        <button class="text-button" id="removeFile" type="button">Remove</button>
+      </div>
+      <div class="status-line" id="statusLine" role="status" aria-live="polite">No file selected. Your file is processed in this browser and is not uploaded.</div>
+    </section>
+
+    <section class="workspace-card options-card">
+      <div class="section-head">
+        <div><span class="step-label">02 / SETTINGS</span><h2>Conversion settings</h2></div>
+      </div>
+      <div class="settings-grid">
+        <label class="field-label">Origin X<input id="originX" type="number" value="0" step="1"></label>
+        <label class="field-label">Origin Y<input id="originY" type="number" value="20" step="1"></label>
+        <label class="field-label">Origin Z<input id="originZ" type="number" value="0" step="1"></label>
+        <label class="field-label">Blocks per tick<input id="batchSize" type="number" value="1200" min="100" max="4000" step="100"></label>
+      </div>
+      <details class="mapping-details">
+        <summary>Custom block ID mapping <span>Optional</span></summary>
+        <p>Use this to add Minefun block IDs for blocks not included in the built-in mapping. The format is JSON.</p>
+        <textarea id="customMappings" spellcheck="false" rows="5" placeholder='{"minecraft:glass": 1234, "minecraft:bricks": 1235}'></textarea>
+      </details>
+      <button class="primary-button" id="convertButton" type="button" disabled><span>↗</span> Convert to Minefun code</button>
+    </section>
+
+    <section class="workspace-card result-card" id="resultCard" hidden>
+      <div class="section-head">
+        <div><span class="step-label">03 / RESULT</span><h2>Your Minefun code</h2></div>
+        <span class="success-pill" id="resultState">CONVERTED</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><small>DIMENSIONS</small><b id="dimensions">—</b></div>
+        <div class="stat-box"><small>BLOCKS</small><b id="blockCount">—</b></div>
+        <div class="stat-box"><small>MAPPED</small><b id="mappedCount">—</b></div>
+        <div class="stat-box"><small>UNMAPPED</small><b id="unmappedCount">—</b></div>
+      </div>
+      <div class="warning-box" id="warningBox" hidden></div>
+      <div class="code-toolbar"><span>JAVASCRIPT · MINEFUN CUSTOM MODE</span><span id="codeSize">—</span></div>
+      <textarea id="codeOutput" class="code-output" spellcheck="false" readonly aria-label="Generated Minefun code"></textarea>
+      <div class="result-actions">
+        <button class="primary-button" id="copyButton" type="button">Copy code</button>
+        <button class="secondary-button" id="downloadCode" type="button">Download .js</button>
+      </div>
+      <p class="result-note">Paste this script into your Minefun.io Custom Mode editor. Check the unmapped-block list before running the script in your world.</p>
+    </section>
+
+    <footer class="builder-footer"><span>SPACE STUDIO</span><span>Files stay on your device · No upload required</span></footer>
+  </main>
+  <script src="building.js"></script>
+</body>
+</html>
