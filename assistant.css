@@ -99,7 +99,7 @@ body {
 
 .suggestion:hover {
     background: #22232d;
-    border-color: #555765;
+    border-color: #4d6f9f;
 }
 
 .messages {
@@ -267,7 +267,7 @@ body {
 }
 
 
-:root { --ai-accent: var(--ss-accent, #a99cff); }
+:root { --ai-accent: var(--ss-accent, #6f9df2); }
 body { font-family: var(--ss-font, Inter, Arial, sans-serif); background: var(--ss-bg, #090a0f); }
 .topbar { background: rgba(20,21,27,.92); border-color: var(--ss-line, #2b2d39); }
 .suggestion:hover, .code-actions button:hover { border-color: var(--ai-accent); }
