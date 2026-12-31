@@ -44,7 +44,7 @@ code{color:#d4ccff;background:#1b2b45;padding:2px 5px;border-radius:5px}
 <section>
 <div class="eyebrow">MINEFUN.IO · TEXTURE TOOLS</div>
 <h1>Texture Pack Studio</h1>
-<p class="sub">Build a Celestar-compatible texture pack TXT. Import an existing pack, add your own 32×32 PNG textures, preview everything and export one TXT file. This tool creates the pack file; it does not install mods or modify Minefun.</p>
+<p class="sub">Create a Tampermonkey userscript for your Minefun texture replacements. Import a TXT pack or add your own PNG images, preview them, then export a ready-to-install .user.js script.</p>
 </section>
 
 <section class="panel">
@@ -64,12 +64,12 @@ code{color:#d4ccff;background:#1b2b45;padding:2px 5px;border-radius:5px}
 <h2>2. Add your own texture</h2>
 <p class="sub">Enter the exact original texture filename from Minefun's game assets. Do not enter your local image filename unless it is also the exact asset filename.</p>
 <label for="assetName">Original game texture filename</label>
-<input id="assetName" type="text" autocomplete="off" spellcheck="false" placeholder="Example: Snow%20YN-BHso_EjS.png">
-<label for="imageFile">Choose a PNG image (32×32)</label>
+<input id="assetName" type="text" autocomplete="off" spellcheck="false" placeholder="Enter the exact Minefun asset filename">
+<label for="imageFile">Choose your replacement PNG image</label>
 <input id="imageFile" type="file" accept="image/png,.png">
 <button id="addTexture" type="button">＋ Add texture</button>
-<p class="status" id="addStatus" aria-live="polite">Choose a filename and a 32×32 PNG.</p>
-<div class="notice">Celestar TXT line format: <code>OriginalTextureFilename.png&gt;data:image/png;base64,...</code>. The filename must match the original Minefun asset exactly. The image must be 32×32 pixels.</div>
+<p class="status" id="addStatus" aria-live="polite">Choose the original asset filename and your PNG image.</p>
+<div class="notice">The original filename must match the Minefun game asset exactly. Your replacement image can be any PNG dimensions supported by the game.</div>
 </section>
 
 <section class="panel">
@@ -79,11 +79,11 @@ code{color:#d4ccff;background:#1b2b45;padding:2px 5px;border-radius:5px}
 <div class="stat">Invalid entries: <b id="invalidCount">0</b></div>
 </div>
 <div class="grid" id="preview"></div>
-<button id="exportTxt" disabled>↓ Export Celestar TXT</button>
-<button id="template" class="secondary" type="button">↓ Download TXT template</button>
+<button id="exportTxt" disabled>↓ Export Tampermonkey script (.user.js)</button>
+<button id="template" class="secondary" type="button">↓ Export TXT pack</button>
 <button id="clear" class="secondary" type="button" disabled>Clear pack</button>
 <p class="status" id="exportStatus" aria-live="polite">Add or import textures to begin.</p>
-<div class="notice">SPACE STUDIO only generates the compatible TXT data format. Use the texture-pack loading controls provided by Celestar Mod Menu to load the exported file. The old SPACE STUDIO image/userscript replacement method is not used by this generator.</div>
+<div class="notice">Export creates a Tampermonkey userscript with your selected textures embedded. Install it in Tampermonkey and refresh Minefun. It attempts to replace matching game texture requests by their exact asset filenames; compatibility depends on how Minefun loads each asset.</div>
 </section>
 </main>
 <script src="texture-download.js"></script>
@@ -188,23 +188,102 @@ const data=await new Promise((resolve,reject)=>{
 const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the image file.'));reader.readAsDataURL(file);
 });
 const size=await decodeImage(data);
-if(size.width!==32||size.height!==32)throw new Error('Image is '+size.width+'×'+size.height+'. It must be exactly 32×32 pixels.');
+
 if(entries.has(name)&&!confirm('This filename already exists. Replace its texture?'))return;
 entries.set(name,data);invalidEntries=Math.max(0,invalidEntries);
 refresh();$('assetName').value='';$('imageFile').value='';
-setStatus('addStatus','Added '+name+' (32×32 PNG).','good');
+setStatus('addStatus','Added '+name+' ('+size.width+'×'+size.height+' PNG).','good');
 setStatus('exportStatus','Pack ready: '+entries.size+' texture(s).');
 }catch(err){setStatus('addStatus',err.message,'bad');}
 });
+function buildUserscript(){
+const pack={};
+for(const [name,data] of entries)pack[name]=data;
+return `// ==UserScript==
+// @name         SPACE STUDIO Minefun Texture Pack
+// @namespace    https://space-studio-enb.vercel.app/
+// @version      1.0.0
+// @description  Replaces Minefun texture assets using your SPACE STUDIO pack.
+// @match        https://minefun.io/*
+// @match        https://www.minefun.io/*
+// @match        https://*.minefun.io/*
+// @run-at       document-start
+// @grant        none
+// ==/UserScript==
+
+(() => {
+  'use strict';
+  const PACK = ${JSON.stringify(pack, null, 2)};
+  const replacements = new Map();
+  const toBlobUrl = data => {
+    const parts = data.split(',');
+    const mime = (parts[0].match(/data:([^;]+)/) || [,'image/png'])[1];
+    const raw = atob(parts[1] || '');
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: mime }));
+  };
+  for (const [filename, data] of Object.entries(PACK)) {
+    const key = filename.split('/').pop().toLowerCase();
+    try { replacements.set(key, toBlobUrl(data)); }
+    catch (error) { console.warn('[SPACE STUDIO] Invalid texture:', filename, error); }
+  }
+  const findReplacement = value => {
+    try {
+      const url = new URL(value, location.href);
+      let name = url.pathname.split('/').pop();
+      try { name = decodeURIComponent(name); } catch {}
+      return replacements.get(name.toLowerCase()) || null;
+    } catch { return null; }
+  };
+
+  const originalFetch = window.fetch;
+  window.fetch = function(input, init) {
+    const source = typeof input === 'string' ? input : input && input.url;
+    const replacement = source && findReplacement(source);
+    if (replacement) {
+      console.info('[SPACE STUDIO] Replaced texture:', source);
+      return originalFetch.call(this, replacement, init);
+    }
+    return originalFetch.call(this, input, init);
+  };
+
+  const originalOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+    const replacement = findReplacement(url);
+    if (replacement) {
+      console.info('[SPACE STUDIO] Replaced texture:', url);
+      url = replacement;
+    }
+    return originalOpen.call(this, method, url, ...rest);
+  };
+
+  const imageSrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imageSrc && imageSrc.set && imageSrc.get) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      configurable: true,
+      enumerable: imageSrc.enumerable,
+      get: imageSrc.get,
+      set(value) {
+        const replacement = findReplacement(value);
+        if (replacement) {
+          console.info('[SPACE STUDIO] Replaced image:', value);
+          return imageSrc.set.call(this, replacement);
+        }
+        return imageSrc.set.call(this, value);
+      }
+    });
+  }
+  console.info('[SPACE STUDIO] Texture pack loaded:', replacements.size, 'texture(s).');
+})();`;
+}
 $('exportTxt').addEventListener('click',()=>{
 if(!entries.size)return;
-const lines=['# SPACE STUDIO texture pack',''];
-for(const [name,data] of entries)lines.push(name+'>'+data);
-downloadText(lines.join('\n')+'\n','space-studio-celestar-textures.txt');
-setStatus('exportStatus','TXT generated with '+entries.size+' texture(s). Download it using the link shown above.','good');
+downloadText(buildUserscript(),'space-studio-minefun-textures.user.js');
+setStatus('exportStatus','Tampermonkey script generated with '+entries.size+' texture(s). Install it in Tampermonkey, then refresh Minefun.','good');
 });
 $('template').addEventListener('click',()=>{
-downloadText('# SPACE STUDIO / Celestar texture pack template\n# One texture per line. Use the exact original game asset filename.\n# Image must be PNG, 32x32 pixels.\n# Format: filename.png>data:image/png;base64,....\n','space-studio-texture-template.txt');
+downloadText('# SPACE STUDIO / Celestar texture pack template\n# One texture per line. Use the exact original game asset filename.\n','space-studio-texture-template.txt');
 });
 $('clear').addEventListener('click',()=>{
 if(!confirm('Clear all imported and added textures?'))return;
