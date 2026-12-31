@@ -323,14 +323,14 @@
       row.sort((a,b) => a.x - b.x);
       let start = null, previous = null, currentId = null;
       for (const item of row) {
-        if (start && item.x === previous + 1 && item.id === currentId) {
+        if (start !== null && item.x === previous + 1 && item.id === currentId) {
           previous = item.x;
           continue;
         }
-        if (start) runs.push([start, y, z, previous, currentId]);
+        if (start !== null) runs.push([start, y, z, previous, currentId]);
         start = item.x; previous = item.x; currentId = item.id;
       }
-      if (start) runs.push([start, y, z, previous, currentId]);
+      if (start !== null) runs.push([start, y, z, previous, currentId]);
     }
     return { runs, mapped, unmapped };
   }
@@ -443,12 +443,34 @@ const buildHandle = api.on("tick", () => {
   function downloadCode() {
     if (!state.result) return;
     const blob = new Blob([state.result.code], { type: "text/javascript;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
+    const filename = (state.file?.name || "building").replace(/\\.(schem|schematic|litematic|nbt|gz)$/i, "") + "-minefun.js";
+    const target = $("resultCard");
+
+    if (window.SSTextureDownload && typeof window.SSTextureDownload.download === "function") {
+      window.SSTextureDownload.download(blob, filename, target);
+      return;
+    }
+
+    let box = $("downloadFallback");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "downloadFallback";
+      box.className = "result-note";
+      target.appendChild(box);
+    }
+    box.replaceChildren();
+    const label = document.createElement("p");
+    label.textContent = "Your file is ready. Click the link below to download it:";
     const link = document.createElement("a");
-    link.href = url;
-    link.download = (state.file?.name || "building").replace(/\.(schem|schematic|litematic|nbt|gz)$/i, "") + "-minefun.js";
-    link.click();
-    URL.revokeObjectURL(url);
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.textContent = "↓ Download " + filename;
+    link.style.display = "inline-block";
+    link.style.marginTop = "8px";
+    link.style.color = "var(--ss-accent)";
+    link.style.fontWeight = "700";
+    box.append(label, link);
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   $("fileInput").addEventListener("change", event => selectFile(event.target.files[0]));
