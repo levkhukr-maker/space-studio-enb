@@ -10,3 +10,8 @@
         "openai": "latest"
     }
 }
+{
+  "dependencies": {
+    "@vercel/analytics": "^2.0.0"
+  }
+}
