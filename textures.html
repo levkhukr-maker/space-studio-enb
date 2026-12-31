@@ -199,11 +199,11 @@ setStatus('exportStatus','Pack ready: '+entries.size+' texture(s).');
 function buildUserscript(){
 const pack={};
 for(const [name,data] of entries)pack[name]=data;
-return `// ==UserScript==
+return \`// ==UserScript==
 // @name         SPACE STUDIO Minefun Texture Pack
 // @namespace    https://space-studio-enb.vercel.app/
-// @version      1.0.0
-// @description  Replaces Minefun texture assets using your SPACE STUDIO pack.
+// @version      1.1.0
+// @description  Replaces matching Minefun image assets with your imported texture pack.
 // @match        https://minefun.io/*
 // @match        https://www.minefun.io/*
 // @match        https://*.minefun.io/*
@@ -213,69 +213,99 @@ return `// ==UserScript==
 
 (() => {
   'use strict';
-  const PACK = ${JSON.stringify(pack, null, 2)};
-  const replacements = new Map();
-  const toBlobUrl = data => {
-    const parts = data.split(',');
-    const mime = (parts[0].match(/data:([^;]+)/) || [,'image/png'])[1];
-    const raw = atob(parts[1] || '');
+
+  const PACK = \${JSON.stringify(pack, null, 2)};
+  const textures = new Map();
+  const blobUrls = new Map();
+
+  function cleanName(value) {
+    let name = String(value || '').split(/[?#]/)[0].split('/').pop();
+    try { name = decodeURIComponent(name); } catch {}
+    return name.toLowerCase();
+  }
+
+  function makeBlobUrl(data) {
+    const comma = data.indexOf(',');
+    if (comma < 0) throw new Error('Invalid Data URI');
+    const header = data.slice(0, comma);
+    const mime = (header.match(/^data:([^;]+)/i) || [null, 'image/png'])[1];
+    const raw = atob(data.slice(comma + 1));
     const bytes = new Uint8Array(raw.length);
     for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
     return URL.createObjectURL(new Blob([bytes], { type: mime }));
-  };
-  for (const [filename, data] of Object.entries(PACK)) {
-    const key = filename.split('/').pop().toLowerCase();
-    try { replacements.set(key, toBlobUrl(data)); }
-    catch (error) { console.warn('[SPACE STUDIO] Invalid texture:', filename, error); }
   }
-  const findReplacement = value => {
-    try {
-      const url = new URL(value, location.href);
-      let name = url.pathname.split('/').pop();
-      try { name = decodeURIComponent(name); } catch {}
-      return replacements.get(name.toLowerCase()) || null;
-    } catch { return null; }
-  };
 
-  const originalFetch = window.fetch;
+  for (const [filename, data] of Object.entries(PACK)) {
+    const key = cleanName(filename);
+    if (!key || !/^data:image\\/png;base64,/i.test(data)) continue;
+    try {
+      textures.set(key, data);
+      blobUrls.set(key, makeBlobUrl(data));
+    } catch (error) {
+      console.error('[SPACE STUDIO] Could not prepare:', filename, error);
+    }
+  }
+
+  function findData(value) {
+    try {
+      const url = new URL(String(value), location.href);
+      return textures.get(cleanName(url.pathname)) || null;
+    } catch {
+      return textures.get(cleanName(value)) || null;
+    }
+  }
+
+  function findBlob(value) {
+    const data = findData(value);
+    if (!data) return null;
+    const key = cleanName(value);
+    return blobUrls.get(key) || makeBlobUrl(data);
+  }
+
+  const nativeFetch = window.fetch;
   window.fetch = function(input, init) {
     const source = typeof input === 'string' ? input : input && input.url;
-    const replacement = source && findReplacement(source);
-    if (replacement) {
-      console.info('[SPACE STUDIO] Replaced texture:', source);
-      return originalFetch.call(this, replacement, init);
+    const data = source && findData(source);
+    if (data) {
+      const blob = new Blob([Uint8Array.from(atob(data.slice(data.indexOf(',') + 1)), c => c.charCodeAt(0))], { type: 'image/png' });
+      console.info('[SPACE STUDIO] FETCH replacement:', source);
+      return Promise.resolve(new Response(blob, {
+        status: 200,
+        headers: { 'Content-Type': 'image/png' }
+      }));
     }
-    return originalFetch.call(this, input, init);
+    return nativeFetch.call(this, input, init);
   };
 
-  const originalOpen = XMLHttpRequest.prototype.open;
+  const nativeOpen = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function(method, url, ...rest) {
-    const replacement = findReplacement(url);
+    const replacement = findBlob(url);
     if (replacement) {
-      console.info('[SPACE STUDIO] Replaced texture:', url);
-      url = replacement;
+      console.info('[SPACE STUDIO] XHR replacement:', url);
+      return nativeOpen.call(this, method, replacement, ...rest);
     }
-    return originalOpen.call(this, method, url, ...rest);
+    return nativeOpen.call(this, method, url, ...rest);
   };
 
-  const imageSrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
-  if (imageSrc && imageSrc.set && imageSrc.get) {
+  const imageDescriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (imageDescriptor && imageDescriptor.get && imageDescriptor.set) {
     Object.defineProperty(HTMLImageElement.prototype, 'src', {
       configurable: true,
-      enumerable: imageSrc.enumerable,
-      get: imageSrc.get,
+      enumerable: imageDescriptor.enumerable,
+      get: imageDescriptor.get,
       set(value) {
-        const replacement = findReplacement(value);
+        const replacement = findBlob(value);
         if (replacement) {
-          console.info('[SPACE STUDIO] Replaced image:', value);
-          return imageSrc.set.call(this, replacement);
+          console.info('[SPACE STUDIO] IMAGE replacement:', value);
+          return imageDescriptor.set.call(this, replacement);
         }
-        return imageSrc.set.call(this, value);
+        return imageDescriptor.set.call(this, value);
       }
     });
   }
-  console.info('[SPACE STUDIO] Texture pack loaded:', replacements.size, 'texture(s).');
-})();`;
+
+  console.info('[SPACE STUDIO] Ready. Imported:', textures.size, 'texture(s).');
+})();\`;
 }
 $('exportTxt').addEventListener('click',()=>{
 if(!entries.size)return;
