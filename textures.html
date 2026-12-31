@@ -2,6 +2,32 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0f"><title>Texture Pack Studio | SPACE STUDIO</title><link rel="stylesheet" href="theme.css">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(69,112,210,.16),transparent 46%),var(--ss-bg);color:var(--ss-text);font-family:var(--ss-font)}.wrap{width:min(980px,calc(100% - 32px));margin:auto;padding:34px 0 70px}.top{display:flex;justify-content:space-between;margin-bottom:38px}.brand{font-weight:800;letter-spacing:2px}.back,.sub,.status{color:var(--ss-muted)}a{color:inherit;text-decoration:none}.eyebrow{color:var(--ss-accent);font-size:12px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(32px,6vw,52px);margin:10px 0}.sub{max-width:700px;line-height:1.7}.panel{padding:clamp(20px,4vw,30px);border:1px solid var(--ss-line);border-radius:18px;background:rgba(20,21,27,.9);margin-top:20px}.upload{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;min-height:170px;padding:22px;border:1px dashed #405b87;border-radius:14px;background:#10141e;text-align:center}.upload span{color:var(--ss-muted);font-size:13px}input[type=file]{max-width:100%;margin-top:8px;color:var(--ss-muted)}button{border:0;border-radius:10px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--ss-accent);color:#111;margin:8px 8px 0 0}button.secondary{background:#30313a;color:#fff}button:disabled{opacity:.4;cursor:not-allowed}.status{font-size:14px;line-height:1.6}.good{color:#a8dfb7}.bad{color:#f0a5ad}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{padding:10px 13px;border:1px solid var(--ss-line);border-radius:10px;color:var(--ss-muted);font-size:13px}.stat b{color:var(--ss-text)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:18px}.tile{padding:10px;border:1px solid var(--ss-line);border-radius:12px;background:#101117;min-width:0}.tile img{width:100%;aspect-ratio:1;object-fit:contain;background:#090a0f;image-rendering:pixelated}.tile small{display:block;margin-top:8px;color:var(--ss-muted);overflow-wrap:anywhere;font-size:11px}.notice{padding:13px;border-radius:10px;background:#1b2b45;color:#c3d5f3;font-size:13px;line-height:1.6;margin-top:16px}ol{color:var(--ss-muted);line-height:1.8}code{color:#d4ccff;background:#1b2b45;padding:2px 5px;border-radius:5px}@media(max-width:520px){button{width:100%}}
+
+/* Texture Studio visual refresh */
+.wrap{width:min(1040px,calc(100% - 36px));padding:38px 0 76px}
+.top{align-items:center;padding-bottom:20px;border-bottom:1px solid var(--ss-line)}
+.brand{font-size:14px;letter-spacing:2.5px}
+.back{font-size:13px;transition:color .2s}.back:hover{color:var(--ss-text)}
+.eyebrow{display:inline-flex;padding:8px 11px;border:1px solid rgba(110,150,220,.25);border-radius:999px;background:rgba(65,110,190,.09)}
+h1{letter-spacing:-1.8px;line-height:1.05;margin:18px 0 12px}
+section:first-of-type{padding:22px 0 8px}
+.panel{position:relative;padding:clamp(22px,4vw,34px);border-radius:20px;background:linear-gradient(145deg,rgba(24,27,36,.98),rgba(15,17,23,.98));border-color:rgba(140,160,200,.16);box-shadow:0 16px 55px rgba(0,0,0,.16)}
+.panel h2{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.3px}
+.panel h2:before{content:"";width:4px;height:19px;border-radius:8px;background:var(--ss-accent)}
+.upload{margin-top:16px;min-height:190px;border:1px dashed rgba(112,151,220,.5);background:linear-gradient(145deg,rgba(40,61,96,.18),rgba(10,14,22,.7));transition:border-color .2s,background .2s}
+.upload:hover{border-color:var(--ss-accent);background:rgba(45,75,125,.18)}
+.upload strong{font-size:17px}
+button{padding:12px 18px;border-radius:11px;transition:transform .15s,filter .15s,background .15s}
+button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button.secondary{border:1px solid rgba(255,255,255,.09);background:#292d38}
+.notice{border:1px solid rgba(100,145,220,.17);background:rgba(42,69,112,.22);border-radius:12px}
+.stat{background:rgba(255,255,255,.025)}
+.tile{background:#0c1018;border-color:rgba(140,160,200,.14);transition:transform .18s,border-color .18s}
+.tile:hover{transform:translateY(-2px);border-color:rgba(110,160,245,.45)}
+.tile img{border-radius:8px}
+.status{min-height:20px}
+@media(max-width:600px){.wrap{width:calc(100% - 24px);padding-top:22px}.top{margin-bottom:24px}.back{font-size:12px}.panel{padding:20px}.upload{min-height:160px}}
 </style></head><body><main class="wrap">
 <header class="top"><a class="brand" href="index.html">SPACE STUDIO</a><a class="back" href="index.html">← Back to home</a></header>
 <section><div class="eyebrow">MINEFUN.IO · TEXTURE TOOLS</div><h1>Texture Pack Studio</h1><p class="sub">Download a template, add your own textures, import TXT or ZIP, preview the images and generate a Tampermonkey userscript.</p></section>
@@ -12,7 +38,7 @@
 (()=>{
 const $=id=>document.getElementById(id),file=$('file'),status=$('status'),preview=$('preview'),generate=$('generate'),reset=$('reset');let textures={};
 function say(s,k=''){status.textContent=s;status.className='status '+k}
-function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},3000)}
 function add(out,name,data){name=name.replace(/\\/g,'/').split('/').pop();if(!name||!/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(data))return false;out[name]=data;try{out[decodeURIComponent(name)]=data}catch{}return true}
 async function txtParse(text){const out={};let skipped=0;text.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||line.startsWith('#'))return;const i=line.indexOf('>');if(i<1||!add(out,line.slice(0,i).trim(),line.slice(i+1).trim()))skipped++});return{out,skipped}}
 async function zipParse(buffer){const v=new DataView(buffer),b=new Uint8Array(buffer),dec=new TextDecoder(),u16=p=>v.getUint16(p,true),u32=p=>v.getUint32(p,true);let end=-1;for(let p=b.length-22;p>=Math.max(0,b.length-65557);p--)if(u32(p)===0x06054b50){end=p;break}if(end<0)throw Error('Invalid ZIP archive.');let p=u32(end+16),total=u16(end+10),out={},skipped=0;for(let n=0;n<total;n++){if(u32(p)!==0x02014b50)throw Error('Cannot read ZIP directory.');const method=u16(p+10),size=u32(p+20),nl=u16(p+28),el=u16(p+30),cl=u16(p+32),off=u32(p+42),name=dec.decode(b.slice(p+46,p+46+nl));p+=46+nl+el+cl;if(!/\.(png|jpe?g|webp|gif)$/i.test(name))continue;if(u32(off)!==0x04034b50){skipped++;continue}const start=off+30+u16(off+26)+u16(off+28),part=b.slice(start,start+size);let raw;if(method===0)raw=part;else if(method===8&&typeof DecompressionStream!=='undefined'){raw=new Uint8Array(await new Response(new Blob([part]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}else{skipped++;continue}const ext=name.split('.').pop().toLowerCase(),mime=ext==='jpg'?'jpeg':ext,base64=btoa(Array.from(raw,x=>String.fromCharCode(x)).join(''));add(out,name,'data:image/'+mime+';base64,'+base64)}return{out,skipped}}
