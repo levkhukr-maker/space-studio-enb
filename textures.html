@@ -85,6 +85,6 @@ const observer=new MutationObserver(records=>records.forEach(r=>{if(r.type==='at
 const start=()=>{observer.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['src']});apply()};
 if(document.documentElement)start();else new MutationObserver((r,o)=>{if(document.documentElement){o.disconnect();start()}}).observe(document,{childList:true,subtree:true});
 console.info('[SPACE STUDIO] Custom texture pack loaded:',textures.size);
-})();\`;download(new Blob([script],{type:'text/javascript;charset=utf-8'}),'space-studio-custom-textures.user.js');say('Userscript downloaded. Open it to install with Tampermonkey, or paste its contents into a new script.','good')};
+})();`;download(new Blob([script],{type:'text/javascript;charset=utf-8'}),'space-studio-custom-textures.user.js');say('Userscript downloaded. Open it to install with Tampermonkey, or paste its contents into a new script.','good')};
 })();
 </script></body></html>
