@@ -142,7 +142,7 @@
   }
 
   function getSpongeBlocks(root) {
-    const data = root.Schematic || root;
+    const source = root.value || root;\n    const data = source.Schematic || source;
     const width = numberValue(data.Width);
     const height = numberValue(data.Height);
     const length = numberValue(data.Length);
@@ -177,7 +177,7 @@
   }
 
   function getLegacyBlocks(root) {
-    const data = root.Schematic || root;
+    const source = root.value || root;\n    const data = source.Schematic || source;
     const width = numberValue(data.Width), height = numberValue(data.Height), length = numberValue(data.Length);
     const ids = data.Blocks;
     if (!width || !height || !length || !(ids instanceof Uint8Array)) return null;
@@ -323,24 +323,26 @@
 
 const BUILD_RUNS = ${payload};
 const BLOCKS_PER_TICK = ${batchSize};
-let buildIndex = 0;
+let runIndex = 0;
+let runX = BUILD_RUNS.length ? BUILD_RUNS[0][0] : 0;
 
 api.log("SPACE STUDIO: importing ${result.format} building...");
 api.log("Runs: " + BUILD_RUNS.length + " | Blocks: ${result.mapped}");
 
 const buildHandle = api.on("tick", () => {
-  let processed = 0;
-  while (buildIndex < BUILD_RUNS.length && processed < BLOCKS_PER_TICK) {
-    const run = BUILD_RUNS[buildIndex++];
-    api.fillBlocks(
-      { x: run[0], y: run[1], z: run[2] },
-      { x: run[3], y: run[1], z: run[2] },
-      run[4]
-    );
-    processed += run[3] - run[0] + 1;
+  let placed = 0;
+  while (runIndex < BUILD_RUNS.length && placed < BLOCKS_PER_TICK) {
+    const run = BUILD_RUNS[runIndex];
+    api.setBlock(runX, run[1], run[2], run[4]);
+    runX++;
+    placed++;
+    if (runX > run[3]) {
+      runIndex++;
+      if (runIndex < BUILD_RUNS.length) runX = BUILD_RUNS[runIndex][0];
+    }
   }
 
-  if (buildIndex >= BUILD_RUNS.length) {
+  if (runIndex >= BUILD_RUNS.length) {
     buildHandle.off();
     api.log("SPACE STUDIO: building import complete.");
   }
