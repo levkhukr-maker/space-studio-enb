@@ -94,6 +94,54 @@ const $=id=>document.getElementById(id);
 const entries=new Map();
 let invalidEntries=0;
 const mimeOK=/^data:image\/png;base64,/i;
+const DB_NAME='space-studio-texture-packs';
+const DB_STORE='packs';
+
+function openPackDB(){
+return new Promise((resolve,reject)=>{
+if(!('indexedDB' in window)){reject(new Error('This browser does not support local pack storage.'));return;}
+const request=indexedDB.open(DB_NAME,1);
+request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(DB_STORE))request.result.createObjectStore(DB_STORE);};
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error||new Error('Could not open local texture storage.'));
+});
+}
+async function savePack(){
+const db=await openPackDB();
+try{
+await new Promise((resolve,reject)=>{
+const tx=db.transaction(DB_STORE,'readwrite');
+tx.objectStore(DB_STORE).put({entries:Array.from(entries.entries()),invalidEntries},'current');
+tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Could not save the texture pack.'));
+tx.onabort=()=>reject(tx.error||new Error('Saving the texture pack was cancelled.'));
+});
+}finally{db.close();}
+}
+async function restorePack(){
+try{
+const db=await openPackDB();
+const saved=await new Promise((resolve,reject)=>{
+const tx=db.transaction(DB_STORE,'readonly');
+const request=tx.objectStore(DB_STORE).get('current');
+request.onsuccess=()=>resolve(request.result||null);
+request.onerror=()=>reject(request.error||new Error('Could not read the saved texture pack.'));
+});
+db.close();
+if(saved&&Array.isArray(saved.entries)&&saved.entries.length){
+entries.clear();
+for(const pair of saved.entries){if(Array.isArray(pair)&&pair.length===2&&typeof pair[0]==='string'&&typeof pair[1]==='string'&&mimeOK.test(pair[1]))entries.set(pair[0],pair[1]);}
+invalidEntries=Number(saved.invalidEntries)||0;
+refresh();
+setStatus('importStatus','Restored '+entries.size+' saved texture(s) from this browser.','good');
+setStatus('exportStatus','Saved pack ready: '+entries.size+' texture(s).');
+}else{
+setStatus('importStatus','No pack imported yet.');
+}
+}catch(error){
+console.warn('[SPACE STUDIO] Local pack restore failed:',error);
+setStatus('importStatus','No saved pack found in this browser. Import your TXT file to begin.');
+}
+}
 
 function setStatus(id,message,type=''){
 const el=$(id);el.textContent=message;el.className='status '+type;
@@ -128,7 +176,7 @@ const tile=document.createElement('article');tile.className='tile';
 const img=document.createElement('img');img.src=data;img.alt=name;
 const label=document.createElement('small');label.textContent=name;
 const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remove';
-remove.addEventListener('click',()=>{entries.delete(name);refresh();setStatus('exportStatus','Removed '+name+'.');});
+remove.addEventListener('click',()=>{entries.delete(name);refresh();savePack().then(()=>setStatus('exportStatus','Removed '+name+'. Pack saved in this browser.')).catch(error=>setStatus('exportStatus','Removed '+name+', but local saving failed: '+error.message,'bad'));});
 tile.append(img,label,remove);grid.append(tile);
 }
 }
@@ -159,6 +207,7 @@ entries.set(name,data);accepted++;
 }
 invalidEntries+=parsed.skipped+bad;
 refresh();
+try{await savePack();}catch(error){console.warn('[SPACE STUDIO] Could not save imported pack:',error);}
 setStatus('importStatus','Imported '+accepted+' entries from '+label+'. '+(parsed.skipped+bad)+' invalid entries skipped.',accepted?'good':'bad');
 setStatus('exportStatus','Pack ready: '+entries.size+' texture(s).');
 }
@@ -191,7 +240,7 @@ const size=await decodeImage(data);
 
 if(entries.has(name)&&!confirm('This filename already exists. Replace its texture?'))return;
 entries.set(name,data);invalidEntries=Math.max(0,invalidEntries);
-refresh();$('assetName').value='';$('imageFile').value='';
+refresh();await savePack();$('assetName').value='';$('imageFile').value='';
 setStatus('addStatus','Added '+name+' ('+size.width+'×'+size.height+' PNG).','good');
 setStatus('exportStatus','Pack ready: '+entries.size+' texture(s).');
 }catch(err){setStatus('addStatus',err.message,'bad');}
@@ -312,9 +361,10 @@ if(!entries.size)return;
 downloadText(buildUserscript(),'space-studio-minefun-textures.user.js');
 setStatus('exportStatus','Tampermonkey script generated with '+entries.size+' texture(s). Install it in Tampermonkey, then refresh Minefun.','good');
 });
-$('clear').addEventListener('click',()=>{
+$('clear').addEventListener('click',async()=>{
 if(!confirm('Clear all imported and added textures?'))return;
 entries.clear();invalidEntries=0;$('txtFile').value='';$('pasteText').value='';refresh();
+try{const db=await openPackDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete('current');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch(error){console.warn('[SPACE STUDIO] Could not clear saved pack:',error);}
 setStatus('importStatus','Pack cleared.');setStatus('exportStatus','Add or import textures to begin.');
 });
 const drop=$('drop');
@@ -326,6 +376,8 @@ const f=e.dataTransfer.files?.[0];if(!f)return;
 try{if(!/\.txt$/i.test(f.name))throw new Error('Drop a .txt file.');await importText(await f.text(),f.name);}
 catch(err){setStatus('importStatus',err.message,'bad');}
 });
+setStatus('importStatus','Checking this browser for a saved texture pack...');
+restorePack();
 })();
 </script>
 </body>
