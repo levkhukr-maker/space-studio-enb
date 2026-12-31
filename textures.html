@@ -207,9 +207,10 @@ entries.set(name,data);accepted++;
 }
 invalidEntries+=parsed.skipped+bad;
 refresh();
-try{await savePack();}catch(error){console.warn('[SPACE STUDIO] Could not save imported pack:',error);}
+let saved=true;
+try{await savePack();}catch(error){saved=false;console.warn('[SPACE STUDIO] Could not save imported pack:',error);}
 setStatus('importStatus','Imported '+accepted+' entries from '+label+'. '+(parsed.skipped+bad)+' invalid entries skipped.',accepted?'good':'bad');
-setStatus('exportStatus','Pack ready: '+entries.size+' texture(s).');
+setStatus('exportStatus',saved?'Pack ready: '+entries.size+' texture(s). Saved in this browser.':'Pack ready for this session, but browser storage failed. Keep this page open until export.');
 }
 $('txtFile').addEventListener('change',async e=>{
 const f=e.target.files?.[0];if(!f)return;
