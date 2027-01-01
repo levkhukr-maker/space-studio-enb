@@ -291,7 +291,7 @@ const template = `// ==UserScript==
 
   for (const [filename, data] of Object.entries(PACK)) {
     const key = cleanName(filename);
-    if (!key || !/^data:image\/png;base64,/i.test(data)) continue;
+    if (!key || typeof data !== 'string' || !data.toLowerCase().startsWith('data:image/png;base64,')) continue;
     try {
       textures.set(key, data);
       blobUrls.set(key, makeBlobUrl(data));
