@@ -348,11 +348,13 @@ const BUILD_RUNS = ${payload};
 const BLOCKS_PER_TICK = ${batchSize};
 let runIndex = 0;
 let runX = BUILD_RUNS.length ? BUILD_RUNS[0][0] : 0;
+let buildComplete = BUILD_RUNS.length === 0;
 
 api.log("SPACE STUDIO: importing ${result.format} building...");
 api.log("Runs: " + BUILD_RUNS.length + " | Blocks: ${result.mapped}");
 
-const buildHandle = api.on("tick", () => {
+api.on("tick", () => {
+  if (buildComplete) return;
   let placed = 0;
   while (runIndex < BUILD_RUNS.length && placed < BLOCKS_PER_TICK) {
     const run = BUILD_RUNS[runIndex];
@@ -366,7 +368,7 @@ const buildHandle = api.on("tick", () => {
   }
 
   if (runIndex >= BUILD_RUNS.length) {
-    buildHandle.off();
+    buildComplete = true;
     api.log("SPACE STUDIO: building import complete.");
   }
 });
