@@ -253,10 +253,10 @@ setStatus('exportStatus','Pack ready: '+entries.size+' texture(s).');
 function buildUserscript(){
 const pack={};
 for(const [name,data] of entries)pack[name]=data;
-return `// ==UserScript==
+const template = \`// ==UserScript==
 // @name         SPACE STUDIO Minefun Texture Pack
 // @namespace    https://space-studio-enb.vercel.app/
-// @version      1.1.0
+// @version      1.1.1
 // @description  Replaces matching Minefun image assets with your imported texture pack.
 // @match        https://minefun.io/*
 // @match        https://www.minefun.io/*
@@ -268,7 +268,7 @@ return `// ==UserScript==
 (() => {
   'use strict';
 
-  const PACK = ${JSON.stringify(pack, null, 2)};
+  const PACK = __SPACE_STUDIO_PACK__;
   const textures = new Map();
   const blobUrls = new Map();
 
@@ -291,7 +291,7 @@ return `// ==UserScript==
 
   for (const [filename, data] of Object.entries(PACK)) {
     const key = cleanName(filename);
-    if (!key || !/^data:image\\/png;base64,/i.test(data)) continue;
+    if (!key || !/^data:image\/png;base64,/i.test(data)) continue;
     try {
       textures.set(key, data);
       blobUrls.set(key, makeBlobUrl(data));
@@ -359,7 +359,8 @@ return `// ==UserScript==
   }
 
   console.info('[SPACE STUDIO] Ready. Imported:', textures.size, 'texture(s).');
-})();`;
+})();\`;
+return template.replace('__SPACE_STUDIO_PACK__', JSON.stringify(pack, null, 2));
 }
 $('exportTxt').addEventListener('click',()=>{
 if(!entries.size)return;
